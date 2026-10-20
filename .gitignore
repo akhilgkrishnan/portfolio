@@ -25,3 +25,6 @@ Thumbs.db
 .yarn/
 # Local Netlify folder
 .netlify
+
+# worktrees
+.claude/worktrees/
