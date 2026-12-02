@@ -5,7 +5,7 @@ import '@styles/custom.css';
 import Footer from '@partials/Footer.astro';
 import Navbar from '@partials/Navbar.astro';
 import { AppConfig } from '@utils/AppConfig';
-import { personSchemaMarkup, profilePageSchemaMarkup, websiteSchemaMarkup, generateBreadcrumbSchema, generateArticleSchema } from '@utils/schemaMarkup';
+import { generatePageJsonLd, type SchemaItemEntry } from '@utils/schemaMarkup';
 
 export interface Props {
   head: {
@@ -15,8 +15,14 @@ export interface Props {
     ogType?: string;
     url?: string;
     profilePage?: boolean;
+    collectionPage?: boolean;
+    includePublication?: boolean;
     noindex?: boolean;
     breadcrumbs?: { name: string; url: string }[];
+    itemList?: {
+      name: string;
+      items: SchemaItemEntry[];
+    };
     articleMeta?: {
       publishedTime: string;
       author: string;
@@ -34,13 +40,40 @@ export interface Props {
 }
 
 const {
-  head: { title, description, ogImage, ogType, url, profilePage, noindex, breadcrumbs, articleMeta, articleSchema },
+  head: {
+    title,
+    description,
+    ogImage,
+    ogType,
+    url,
+    profilePage,
+    collectionPage,
+    includePublication,
+    noindex,
+    breadcrumbs,
+    itemList,
+    articleMeta,
+    articleSchema,
+  },
 } = Astro.props as Props;
 
 const socialImage = ogImage || AppConfig.ogImage;
 const pageUrl = url || `${AppConfig.site_url}/`;
-const breadcrumbSchema = breadcrumbs ? generateBreadcrumbSchema(breadcrumbs) : null;
-const articleJsonLd = articleSchema ? generateArticleSchema(articleSchema) : null;
+const pageType = profilePage
+  ? 'ProfilePage'
+  : collectionPage
+    ? 'CollectionPage'
+    : 'WebPage';
+const jsonLd = generatePageJsonLd({
+  url: pageUrl,
+  title,
+  description,
+  pageType,
+  breadcrumbs,
+  articleSchema,
+  itemList,
+  includePublication,
+});
 ---
 
 <html lang="en" data-theme="terminal-dark">
@@ -55,6 +88,7 @@ const articleJsonLd = articleSchema ? generateArticleSchema(articleSchema) : nul
     />
     <meta property="og:type" content={ogType || 'website'} />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="en_IN" />
     <meta property="og:site_name" content={AppConfig.site_name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -105,7 +139,7 @@ const articleJsonLd = articleSchema ? generateArticleSchema(articleSchema) : nul
     <meta name="geo.position" content="8.8932;76.6141" />
     <meta name="ICBM" content="8.8932, 76.6141" />
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
-    <link rel="apple-touch-icon" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/assets/images/favicon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#22c55e" />
 
@@ -125,30 +159,8 @@ const articleJsonLd = articleSchema ? generateArticleSchema(articleSchema) : nul
     <script
       is:inline
       type="application/ld+json"
-      set:html={JSON.stringify(websiteSchemaMarkup)}
+      set:html={JSON.stringify(jsonLd)}
     />
-
-    <script
-      is:inline
-      type="application/ld+json"
-      set:html={JSON.stringify(profilePage ? profilePageSchemaMarkup : personSchemaMarkup)}
-    />
-
-    {breadcrumbSchema && (
-      <script
-        is:inline
-        type="application/ld+json"
-        set:html={JSON.stringify(breadcrumbSchema)}
-      />
-    )}
-
-    {articleJsonLd && (
-      <script
-        is:inline
-        type="application/ld+json"
-        set:html={JSON.stringify(articleJsonLd)}
-      />
-    )}
 
     <!-- Theme initialization (runs before page renders to prevent flash) -->
     <script is:inline>
@@ -176,7 +188,9 @@ const articleJsonLd = articleSchema ? generateArticleSchema(articleSchema) : nul
   <body class="bg-base-100 font-mono text-base-content">
     <Navbar path={Astro.url.pathname} />
 
-    <slot />
+    <main id="main-content">
+      <slot />
+    </main>
 
     <Footer />
 

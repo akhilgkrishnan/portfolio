@@ -11,6 +11,8 @@ const HeroSocial = (props: HeroSocialProps) => (
       className="size-5"
       src={props.src}
       alt={props.alt}
+      width={20}
+      height={20}
       loading={props.loading || 'eager'}
     />
     {props.name && (

@@ -11,8 +11,11 @@ const Hero = () => (
           <img
             className="size-64 md:size-80"
             src="/assets/images/avatar.webp"
-            alt="Akhil G Krishnan - Senior Full Stack Developer profile picture"
+            alt="Akhil G Krishnan (Akhil Krishnan) - Ruby on Rails Developer from India"
+            width={320}
+            height={320}
             loading="eager"
+            fetchPriority="high"
           />
         </div>
       </div>
@@ -28,11 +31,14 @@ const Hero = () => (
             </div>
             <h1 className="text-2xl font-bold">
               <span className="text-terminal-green">Akhil G Krishnan</span>
+              <span className="ml-2 text-base font-normal text-terminal-gray-400">
+                (Akhil Krishnan)
+              </span>
               <span className="wave ml-2">👋</span>
             </h1>
             <p className="text-sm text-terminal-gray-500">
-              Ruby on Rails Developer & Contributor from India | Rails Issues
-              Triage Team Member
+              Ruby on Rails Developer & Core Contributor from India | Rails
+              Issues Triage Team Member
             </p>
 
             {/* Bio as command output */}
@@ -72,7 +78,7 @@ const Hero = () => (
                     className="terminal-link"
                     href="https://contributors.rubyonrails.org/contributors/akhil-g-krishnan/commits"
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="me noopener noreferrer"
                   >
                     Rails Core Contributor
                   </a>{' '}
@@ -108,7 +114,7 @@ const Hero = () => (
                   href="https://twitter.com/mrakhilg"
                   className="terminal-link text-sm"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                 >
                   <HeroSocial
                     src="/assets/images/social/twitter-icon.png"
@@ -120,7 +126,7 @@ const Hero = () => (
                   href="https://facebook.com/akhilmnr"
                   className="terminal-link text-sm"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                 >
                   <HeroSocial
                     src="/assets/images/social/facebook-icon.png"
@@ -132,7 +138,7 @@ const Hero = () => (
                   href="https://linkedin.com/in/akhilgkrishnan"
                   className="terminal-link text-sm"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                 >
                   <HeroSocial
                     src="/assets/images/social/linkedin-icon.png"
@@ -144,7 +150,7 @@ const Hero = () => (
                   href="https://instagram.com/akhilgkrishnan"
                   className="terminal-link text-sm"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                 >
                   <HeroSocial
                     src="/assets/images/social/instagram-logo.png"
@@ -156,7 +162,7 @@ const Hero = () => (
                   href="https://github.com/akhilgkrishnan"
                   className="terminal-link text-sm"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                 >
                   <HeroSocial
                     src="/assets/images/social/github-logo.png"

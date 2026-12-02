@@ -28,11 +28,13 @@ const ProjectCard = (props: ProjectCardProps) => {
       </div>
       <div className="flex flex-col items-center gap-x-6 p-4 md:flex-row">
         <div className="shrink-0">
-          <a href={project.data.link} target="_blank">
+          <a href={project.data.link} target="_blank" rel="noopener noreferrer">
             <img
               className="aspect-square size-28 rounded border border-terminal-gray-700 transition-transform hover:scale-105"
               src={project.data.imgSrc}
               alt={project.data.imgAlt}
+              width={112}
+              height={112}
               loading="lazy"
               decoding="async"
             />
@@ -46,8 +48,9 @@ const ProjectCard = (props: ProjectCardProps) => {
               className="text-terminal-green hover:glow-green transition-all"
               href={project.data.link}
               target="_blank"
+              rel="noopener noreferrer"
             >
-              <span className="text-lg font-semibold">{project.data.title}</span>
+              <h3 className="text-lg font-semibold">{project.data.title}</h3>
             </a>
 
             {/* Tags as brackets */}

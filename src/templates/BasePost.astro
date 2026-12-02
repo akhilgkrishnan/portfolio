@@ -25,7 +25,7 @@ const ogImage = `https://graphigen.vercel.app/api/og?author=Akhil%20G%20Krishnan
 const postPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const postUrl = `${AppConfig.site_url}${postPath}`;
 const breadcrumbs = [
-  { name: 'Home', url: AppConfig.site_url },
+  { name: 'Home', url: `${AppConfig.site_url}/` },
   { name: 'Blogs', url: `${AppConfig.site_url}/blogs/` },
   { name: content.title, url: postUrl },
 ];

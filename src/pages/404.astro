@@ -6,9 +6,10 @@ import { Section } from 'astro-boilerplate-components';
 const titleSuffix = ` - ${AppConfig.site_name}`;
 const title = `404 - Page Not Found${titleSuffix}`;
 const description = "Sorry, the page you're looking for doesn't exist. Browse our portfolio projects, technical blog, or return to the homepage.";
+const url = `${AppConfig.site_url}/404.html`;
 ---
 
-<Base head={{ title, description, noindex: true }}>
+<Base head={{ title, description, url, noindex: true }}>
   <Section>
     <div class="flex min-h-[60vh] items-center justify-center">
       <div class="terminal-window max-w-2xl w-full">

@@ -13,19 +13,34 @@ const allProjects = await getCollection('project');
 const sortedProjects = sortProjectsByDate(allProjects);
 
 const titleSuffix = ` - ${AppConfig.site_name}`;
-const titleBase = `Open Source Projects & Portfolio`;
+const titleBase = `Projects & Open Source | Akhil Krishnan`;
 const title = titleBase + titleSuffix;
 const description =
-  '15+ open source projects and Ruby on Rails contributions by Akhil G Krishnan, a Rails Issues Triage Team member from India: Rails, React.js and developer tools.';
+  '15+ open source projects & Ruby on Rails contributions by Akhil G Krishnan (Akhil Krishnan), Rails Issues Triage Team member & Rails developer in India.';
 const url = `${AppConfig.site_url}/projects/`;
 
 const breadcrumbs = [
-  { name: 'Home', url: AppConfig.site_url },
+  { name: 'Home', url: `${AppConfig.site_url}/` },
   { name: 'Projects', url: url },
 ];
+
+const itemList = {
+  name: 'Ruby on Rails & Open Source Projects by Akhil G Krishnan',
+  items: sortedProjects.map((project) => ({
+    name: project.data.title,
+    description: project.data.description,
+    url: project.data.link,
+    type: 'SoftwareSourceCode' as const,
+    datePublished: project.data.startDate.toISOString(),
+    programmingLanguages: project.data.category
+      .split(',')
+      .map((lang) => lang.trim())
+      .filter(Boolean),
+  })),
+};
 ---
 
-<Base head={{ title, description, url, breadcrumbs }}>
+<Base head={{ title, description, url, breadcrumbs, collectionPage: true, itemList }}>
   <Section>
     <PaginationHeader
       title="Showcasing Web Development Mastery"
@@ -42,6 +57,11 @@ const breadcrumbs = [
     </div>
   </Section>
   <Section>
+    <h2 class="mb-6 font-mono text-2xl font-bold">
+      <span class="text-terminal-gray-500">## </span>
+      <span class="text-terminal-green">Featured</span>
+      <span class="text-terminal-gray-300"> &amp; Open Source Projects</span>
+    </h2>
     <ProjectGallery projectList={sortedProjects} />
   </Section>
 

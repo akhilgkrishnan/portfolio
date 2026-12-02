@@ -2,6 +2,7 @@
 import BackToTop from '@components/BackToTop.astro';
 import { CTA } from '@partials/CTA';
 import { Hero } from '@partials/Hero';
+import { RailsExpertise } from '@partials/RailsExpertise';
 import { RecentOssProjects } from '@partials/RecentOssProjects';
 import { RecentPosts } from '@partials/RecentPosts';
 import { RecentProjects } from '@partials/RecentProjects';
@@ -33,6 +34,7 @@ const { title, description, ogImage } = AppConfig;
   <RecentProjects projectList={myProjects} />
   <RecentOssProjects projectList={openSourceProjects} />
   <RecentPosts postList={lastThreePosts} />
+  <RailsExpertise />
   <CTA />
   <BackToTop />
 </Base>

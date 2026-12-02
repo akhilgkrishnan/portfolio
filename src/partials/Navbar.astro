@@ -10,7 +10,8 @@ interface Props {
 const { path } = Astro.props;
 ---
 
-<nav class="terminal-window sticky top-0 z-40 mx-auto">
+<header class="sticky top-0 z-40">
+<nav class="terminal-window mx-auto" aria-label="Main navigation">
   <div class="terminal-header">
     <div class="terminal-dots">
       <span class="terminal-dot terminal-dot-red"></span>
@@ -50,6 +51,7 @@ const { path } = Astro.props;
     </div>
   </div>
 </nav>
+</header>
 
 <!-- Full-screen overlay menu -->
 <div

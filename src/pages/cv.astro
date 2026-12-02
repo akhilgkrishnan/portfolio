@@ -6,18 +6,18 @@ import { AppConfig } from '@utils/AppConfig';
 import { Section } from 'astro-boilerplate-components';
 
 const titleSuffix = ` - ${AppConfig.site_name}`;
-const title = `Resume & CV | Ruby on Rails Developer from India${titleSuffix}`;
+const title = `Resume | Akhil Krishnan, Rails Developer India${titleSuffix}`;
 const description =
-  'Resume of Akhil G Krishnan, Senior Software Developer at Saeloun: Rails core contributor, Rails Issues Triage Team member, IEEE published researcher, 6+ years.';
+  'Resume of Akhil G Krishnan (Akhil Krishnan), Senior Software Developer at Saeloun, Rails core contributor & Issues Triage Team member in India (6+ years).';
 const url = `${AppConfig.site_url}/cv/`;
 
 const breadcrumbs = [
-  { name: 'Home', url: AppConfig.site_url },
+  { name: 'Home', url: `${AppConfig.site_url}/` },
   { name: 'Resume & CV', url: url },
 ];
 ---
 
-<Base head={{ title, description, url, breadcrumbs, profilePage: true }}>
+<Base head={{ title, description, url, breadcrumbs, profilePage: true, includePublication: true }}>
   <Section>
     <!-- Page Header -->
     <div class="terminal-window mb-8">
@@ -55,10 +55,10 @@ const breadcrumbs = [
         </div>
         <div class="p-4 text-terminal-gray-400">
           <span class="text-terminal-gray-600">// </span>
-          I'm a <strong class="text-terminal-emerald">Ruby on Rails contributor from India</strong>, currently working as a Senior Software Developer at <strong class="text-terminal-emerald">Saeloun Inc</strong>, with over
+          I'm <strong class="text-terminal-emerald">Akhil G Krishnan (Akhil Krishnan)</strong>, a <strong class="text-terminal-emerald">Ruby on Rails developer and contributor from India</strong>, currently working as a Senior Software Developer at <strong class="text-terminal-emerald">Saeloun Inc</strong>, with over
           6+ years of experience in web development. I specialize in
           <strong class="text-terminal-emerald">Ruby on Rails</strong> and <strong class="text-terminal-emerald">ReactJS</strong>. Over the
-          course of my career, I've led couple of teams to build applications from
+          course of my career, I've led multiple teams to build applications from
           scratch. As an active open source contributor, I have contributed to
           <strong class="text-terminal-emerald">Ruby on Rails Core</strong>,
           <strong class="text-terminal-emerald">Webpack</strong>,
@@ -119,7 +119,7 @@ const breadcrumbs = [
           ActivateCare, Wanderwhale, GoMethodology, and InfluenceKit.
           <p class="mt-2 text-terminal-emerald">
             Technology Used: Rails, React, NextJS, PostgreSQL, NodeJS, TypeScript,
-            Redis, Tailwind, Bootstrap, Kubernates, Docker, ElasticSearch, AWS
+            Redis, Tailwind, Bootstrap, Kubernetes, Docker, ElasticSearch, AWS
           </p>
         </TimeLine>
         <TimeLine

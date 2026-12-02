@@ -11,11 +11,11 @@ const RecentProjects = (props: IRecentProjectProps) => {
     <Section
       title={
         <div className="flex items-baseline justify-between">
-          <div className="font-mono">
+          <h2 className="font-mono">
             <span className="text-terminal-gray-500">## </span>
             <span className="text-terminal-green">Recent</span>
             <span className="text-terminal-gray-300"> Projects</span>
-          </div>
+          </h2>
 
           <a
             href="/projects/"

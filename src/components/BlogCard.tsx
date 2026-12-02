@@ -10,7 +10,12 @@ const BlogCard = (props: BlogCardProps) => {
   const dateStr = format(new Date(blog.data.pubDate), 'yyyy-MM-dd');
 
   return (
-    <a className="block transition-transform hover:-translate-y-1" href={blog.data.url} target="_blank">
+    <a
+      className="block transition-transform hover:-translate-y-1"
+      href={blog.data.url}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       <div className="terminal-window h-full transition-all duration-200 hover:shadow-terminal-emerald">
         <div className="terminal-header">
           <div className="terminal-dots">
@@ -33,10 +38,10 @@ const BlogCard = (props: BlogCardProps) => {
 
         <div className="p-4">
           {/* Title with # prefix */}
-          <h2 className="text-lg font-semibold">
+          <h3 className="text-lg font-semibold">
             <span className="text-terminal-gray-500"># </span>
             <span className="text-terminal-green">{blog.data.title}</span>
-          </h2>
+          </h3>
 
           {/* Date as metadata */}
           <div className="mt-1 text-xs text-terminal-gray-500">

@@ -1,90 +1,121 @@
 import { AppConfig } from './AppConfig';
 
-// Generate BreadcrumbList schema for navigation
-export function generateBreadcrumbSchema(
-  items: { name: string; url: string }[]
-) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: items.map((item, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: item.name,
-      item: item.url,
-    })),
-  };
+const SITE_URL = AppConfig.site_url;
+const PERSON_ID = `${SITE_URL}/#person`;
+const PERSON_IMAGE_ID = `${SITE_URL}/#personimage`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+const SAELOUN_ID = 'https://www.saeloun.com/#organization';
+const IEEE_PAPER_ID = 'https://ieeexplore.ieee.org/document/9325649';
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
 }
 
-// Generate Article schema for blog posts
-export function generateArticleSchema(article: {
-  title: string;
+export interface SchemaItemEntry {
+  name: string;
   description: string;
   url: string;
-  imageUrl: string;
-  datePublished: string;
-  dateModified?: string;
-}) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    '@id': article.url,
-    headline: article.title,
-    description: article.description,
-    image: article.imageUrl,
-    url: article.url,
-    inLanguage: 'en',
-    datePublished: article.datePublished,
-    dateModified: article.dateModified || article.datePublished,
-    author: {
-      '@type': 'Person',
-      '@id': `${AppConfig.site_url}/#person`,
-      name: AppConfig.author,
-      url: AppConfig.site_url,
-    },
-    publisher: {
-      '@type': 'Person',
-      '@id': `${AppConfig.site_url}/#person`,
-      name: AppConfig.author,
-      url: AppConfig.site_url,
-    },
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': article.url,
-    },
-  };
+  type?: 'SoftwareSourceCode' | 'CreativeWork' | 'BlogPosting';
+  datePublished?: string;
+  programmingLanguages?: string[];
 }
 
-const personEntity = {
+export interface PageJsonLdOptions {
+  url: string;
+  title: string;
+  description: string;
+  pageType?: 'ProfilePage' | 'CollectionPage' | 'WebPage';
+  breadcrumbs?: BreadcrumbItem[];
+  articleSchema?: {
+    title: string;
+    description: string;
+    url: string;
+    imageUrl: string;
+    datePublished: string;
+    dateModified?: string;
+  };
+  itemList?: {
+    name: string;
+    items: SchemaItemEntry[];
+  };
+  includePublication?: boolean;
+}
+
+const personImageObject = {
+  '@type': 'ImageObject',
+  '@id': PERSON_IMAGE_ID,
+  url: `${SITE_URL}/profile-pic.png`,
+  contentUrl: `${SITE_URL}/profile-pic.png`,
+  width: 612,
+  height: 612,
+  caption:
+    'Akhil G Krishnan (Akhil Krishnan) — Ruby on Rails Developer & Core Contributor from India',
+};
+
+const saelounOrganization = {
+  '@type': 'Organization',
+  '@id': SAELOUN_ID,
+  name: 'Saeloun Technologies Pvt. Ltd.',
+  alternateName: ['Saeloun', 'Saeloun Inc'],
+  url: 'https://www.saeloun.com',
+  description: 'Ruby on Rails consulting company in India',
+};
+
+const ieeeScholarlyArticle = {
+  '@type': 'ScholarlyArticle',
+  '@id': IEEE_PAPER_ID,
+  name: 'Automated Censorable Content Identification In Videos Using Deep Learning',
+  headline:
+    'Automated Censorable Content Identification In Videos Using Deep Learning',
+  url: IEEE_PAPER_ID,
+  sameAs: 'https://doi.org/10.1109/ICDABI51230.2020.9325649',
+  identifier: '10.1109/ICDABI51230.2020.9325649',
+  datePublished: '2020',
+  isPartOf: {
+    '@type': 'PublicationEvent',
+    name: '2020 International Conference on Data Analytics for Business and Industry (ICDABI)',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'IEEE',
+    url: 'https://www.ieee.org',
+  },
+  author: { '@id': PERSON_ID },
+};
+
+export const personEntity = {
   '@type': 'Person',
-  '@id': `${AppConfig.site_url}/#person`,
+  '@id': PERSON_ID,
   name: AppConfig.site_name,
   givenName: 'Akhil',
   additionalName: 'G',
   familyName: 'Krishnan',
-  alternateName: ['Akhil Krishnan', 'Akhil G K', 'MrAkhilG'],
+  alternateName: [
+    'Akhil Krishnan',
+    'Akhil G. Krishnan',
+    'Akhil G K',
+    'MrAkhilG',
+  ],
+  disambiguatingDescription:
+    'Indian Ruby on Rails developer, Ruby on Rails core contributor, and Rails Issues Triage Team member from Kerala, India with 6+ years of full-stack engineering experience.',
   description:
-    'Akhil G Krishnan, also known as Akhil Krishnan, is a Ruby on Rails developer and contributor from India, and Rails Issues Triage Team member. Senior Full Stack Developer specializing in Rails and React. Active open source contributor to Ruby on Rails core.',
-  url: AppConfig.site_url,
-  image: {
-    '@type': 'ImageObject',
-    url: `${AppConfig.site_url}/profile-pic.png`,
-    '@id': `${AppConfig.site_url}/#personimage`,
-  },
-  mainEntityOfPage: {
-    '@type': 'WebPage',
-    '@id': AppConfig.site_url,
-  },
+    'Akhil G Krishnan (Akhil Krishnan) is a Ruby on Rails developer and core contributor from Kerala, India, and a Rails Issues Triage Team member. Senior Software Developer at Saeloun with 6+ years of experience in Ruby on Rails, React.js, and open source.',
+  url: `${SITE_URL}/`,
+  email: 'mailto:hello@akhilgkrishnan.me',
+  image: { '@id': PERSON_IMAGE_ID },
+  mainEntityOfPage: { '@id': `${SITE_URL}/#profilepage` },
   sameAs: [
     'https://github.com/akhilgkrishnan',
     'https://contributors.rubyonrails.org/contributors/akhil-g-krishnan/commits',
     'https://linkedin.com/in/akhilgkrishnan',
     'https://twitter.com/mrakhilg',
     'https://stackoverflow.com/users/10321356/akhil-g-krishnan',
+    'https://scholar.google.com/citations?user=RHT03hwAAAAJ&hl=en',
+    'https://akhilgkrishnan.github.io',
+    'https://facebook.com/akhilmnr',
     'https://facebook.com/akhilgkrishnan9800',
     'https://instagram.com/akhilgkrishnan',
-    'https://akhilgkrishnan.github.io',
-    'https://scholar.google.com/citations?user=RHT03hwAAAAJ&hl=en',
     'https://in.pinterest.com/akhilgkrishnan/',
     'https://www.threads.net/@akhilgkrishnan',
   ],
@@ -97,38 +128,74 @@ const personEntity = {
       name: 'India',
     },
     skills:
-      'Ruby on Rails, Ruby, React.js, TypeScript, PostgreSQL, Full Stack Development',
+      'Ruby on Rails, Ruby, React.js, TypeScript, Next.js, Node.js, PostgreSQL, Docker, Kubernetes, AWS, Full Stack Development',
   },
-  worksFor: {
-    '@type': 'Organization',
-    name: 'Saeloun Technologies Pvt. Ltd.',
-    url: 'https://www.saeloun.com',
-    description: 'Ruby on Rails consulting company in India',
-  },
-  memberOf: {
-    '@type': 'Organization',
-    name: 'Rails Issues Triage Team',
-    url: 'https://rubyonrails.org',
-    description: 'Official Ruby on Rails framework issues triage team',
-  },
+  worksFor: { '@id': SAELOUN_ID },
+  memberOf: [
+    {
+      '@type': 'Organization',
+      name: 'Rails Issues Triage Team',
+      url: 'https://rubyonrails.org',
+      description: 'Official Ruby on Rails framework issues triage team',
+    },
+    {
+      '@type': 'Organization',
+      name: 'Ruby on Rails Contributors',
+      url: 'https://contributors.rubyonrails.org/contributors/akhil-g-krishnan/commits',
+      description: 'Official Ruby on Rails framework contributors',
+    },
+  ],
   alumniOf: {
     '@type': 'EducationalOrganization',
     name: 'Providence College of Engineering',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Chengannur',
+      addressRegion: 'Kerala',
+      addressCountry: 'IN',
+    },
   },
+  award: [
+    '2nd Place - ActivateCare Hackathon (2023)',
+    'First Prize - Quriocity Quiz Competition, Providence College of Engineering (2019)',
+    'Third Prize - State Level G-Tec IT Quiz Championship (2017)',
+  ],
+  subjectOf: { '@id': IEEE_PAPER_ID },
   knowsAbout: [
-    'Ruby on Rails',
+    {
+      '@type': 'Thing',
+      name: 'Ruby on Rails',
+      url: 'https://rubyonrails.org',
+    },
+    {
+      '@type': 'Thing',
+      name: 'Ruby',
+      url: 'https://www.ruby-lang.org',
+    },
+    {
+      '@type': 'Thing',
+      name: 'React.js',
+      url: 'https://react.dev',
+    },
+    {
+      '@type': 'Thing',
+      name: 'TypeScript',
+      url: 'https://www.typescriptlang.org',
+    },
+    {
+      '@type': 'Thing',
+      name: 'PostgreSQL',
+      url: 'https://www.postgresql.org',
+    },
     'Ruby on Rails Core Contributions',
     'Rails Issues Triage',
     'Open Source Development',
-    'React.js',
-    'JavaScript',
-    'TypeScript',
-    'PostgreSQL',
+    'Next.js',
+    'Node.js',
     'Docker',
+    'Kubernetes',
     'AWS',
-    'Git',
     'Full Stack Development',
-    'Web Development',
     'Software Engineering',
   ],
   knowsLanguage: ['English', 'Malayalam'],
@@ -141,6 +208,10 @@ const personEntity = {
     '@type': 'Place',
     name: 'Kerala, India',
   },
+  workLocation: {
+    '@type': 'Place',
+    name: 'Kerala, India',
+  },
   address: {
     '@type': 'PostalAddress',
     addressRegion: 'Kerala',
@@ -148,44 +219,167 @@ const personEntity = {
   },
 };
 
-export const personSchemaMarkup = {
-  '@context': 'https://schema.org',
-  ...personEntity,
-};
-
-// Google's recommended type for personal profile/portfolio pages —
-// used as a signal source for the Knowledge Graph and knowledge panels.
-export const profilePageSchemaMarkup = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfilePage',
-  '@id': `${AppConfig.site_url}/#profilepage`,
-  url: AppConfig.site_url,
-  name: AppConfig.title,
-  inLanguage: 'en',
-  isPartOf: { '@id': `${AppConfig.site_url}/#website` },
-  about: { '@id': `${AppConfig.site_url}/#person` },
-  mainEntity: personEntity,
-};
-
-export const websiteSchemaMarkup = {
-  '@context': 'https://schema.org',
+export const websiteEntity = {
   '@type': 'WebSite',
-  '@id': `${AppConfig.site_url}/#website`,
+  '@id': WEBSITE_ID,
   name: 'Akhil G Krishnan',
-  alternateName: ['Akhil Krishnan', 'akhilgkrishnan.me', 'Akhil G Krishnan Portfolio'],
+  alternateName: [
+    'Akhil Krishnan',
+    'akhilgkrishnan.me',
+    'Akhil G Krishnan Portfolio',
+  ],
   description: AppConfig.description,
   headline:
-    'Ruby on Rails Developer & Contributor from India | Rails Issues Triage Team Member',
-  url: AppConfig.site_url,
+    'Ruby on Rails Developer & Core Contributor from India | Rails Issues Triage Team Member',
+  url: `${SITE_URL}/`,
   inLanguage: 'en',
-  author: {
-    '@type': 'Person',
-    '@id': `${AppConfig.site_url}/#person`,
-    name: 'Akhil G Krishnan',
-  },
-  publisher: {
-    '@type': 'Person',
-    '@id': `${AppConfig.site_url}/#person`,
-    name: 'Akhil G Krishnan',
-  },
+  author: { '@id': PERSON_ID },
+  publisher: { '@id': PERSON_ID },
 };
+
+// Generate BreadcrumbList schema node
+export function generateBreadcrumbSchema(items: BreadcrumbItem[]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+// Generate Article schema node for blog posts
+export function generateArticleSchema(article: {
+  title: string;
+  description: string;
+  url: string;
+  imageUrl: string;
+  datePublished: string;
+  dateModified?: string;
+}) {
+  return {
+    '@type': 'BlogPosting',
+    '@id': `${article.url}#article`,
+    headline: article.title,
+    description: article.description,
+    image: article.imageUrl,
+    url: article.url,
+    inLanguage: 'en',
+    datePublished: article.datePublished,
+    dateModified: article.dateModified || article.datePublished,
+    author: { '@id': PERSON_ID },
+    publisher: { '@id': PERSON_ID },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `${article.url}#webpage`,
+    },
+  };
+}
+
+// Build a single unified Schema.org @graph for the current page so Google
+// can unambiguously resolve entity relationships for the Knowledge Graph.
+export function generatePageJsonLd(options: PageJsonLdOptions) {
+  const {
+    url,
+    title,
+    description,
+    pageType = 'WebPage',
+    breadcrumbs,
+    articleSchema,
+    itemList,
+    includePublication = false,
+  } = options;
+
+  const isHome = url === `${SITE_URL}/` || url === SITE_URL;
+  let pageId = `${url}#webpage`;
+  if (pageType === 'ProfilePage') {
+    pageId = isHome ? `${SITE_URL}/#profilepage` : `${url}#profilepage`;
+  }
+
+  const breadcrumbId = breadcrumbs ? `${url}#breadcrumb` : undefined;
+  const itemListId = itemList ? `${url}#itemlist` : undefined;
+
+  const pageNode: Record<string, unknown> = {
+    '@type': pageType,
+    '@id': pageId,
+    url,
+    name: title,
+    description,
+    inLanguage: 'en',
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': PERSON_ID },
+    primaryImageOfPage: { '@id': PERSON_IMAGE_ID },
+  };
+
+  if (pageType === 'ProfilePage') {
+    pageNode.mainEntity = { '@id': PERSON_ID };
+  } else if (itemListId) {
+    pageNode.mainEntity = { '@id': itemListId };
+  }
+
+  if (breadcrumbId) {
+    pageNode.breadcrumb = { '@id': breadcrumbId };
+  }
+
+  const graph: Record<string, unknown>[] = [
+    websiteEntity,
+    personImageObject,
+    saelounOrganization,
+    personEntity,
+    pageNode,
+  ];
+
+  if (includePublication || isHome) {
+    graph.push(ieeeScholarlyArticle);
+  }
+
+  if (breadcrumbs && breadcrumbId) {
+    graph.push({
+      '@id': breadcrumbId,
+      ...generateBreadcrumbSchema(breadcrumbs),
+    });
+  }
+
+  if (itemList && itemListId) {
+    graph.push({
+      '@type': 'ItemList',
+      '@id': itemListId,
+      name: itemList.name,
+      numberOfItems: itemList.items.length,
+      itemListElement: itemList.items.map((entry, index) => {
+        const listItem: Record<string, unknown> = {
+          '@type': entry.type || 'CreativeWork',
+          name: entry.name,
+          description: entry.description,
+          url: entry.url,
+          author: { '@id': PERSON_ID },
+        };
+        if (entry.datePublished) {
+          listItem.datePublished = entry.datePublished;
+        }
+        if (
+          entry.programmingLanguages &&
+          entry.programmingLanguages.length > 0
+        ) {
+          listItem.programmingLanguage = entry.programmingLanguages;
+        }
+        return {
+          '@type': 'ListItem',
+          position: index + 1,
+          item: listItem,
+        };
+      }),
+    });
+  }
+
+  if (articleSchema) {
+    graph.push(generateArticleSchema(articleSchema));
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  };
+}

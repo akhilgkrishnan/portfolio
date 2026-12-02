@@ -13,19 +13,30 @@ const allPosts = await getCollection('post');
 const sortedPosts = sortPostByDate(allPosts);
 
 const titleSuffix = ` - ${AppConfig.site_name}`;
-const titleBase = `Ruby on Rails Blog & Tutorials`;
+const titleBase = `Ruby on Rails Blog & Guides | Akhil Krishnan`;
 const title = titleBase + titleSuffix;
 const description =
-  'Ruby on Rails, Ruby and React.js articles by Akhil G Krishnan, a Rails contributor from India: new Rails 7 and Ruby 3.1 features, tutorials and best practices.';
+  'Ruby on Rails, Ruby & React.js articles by Akhil G Krishnan (Akhil Krishnan), Rails core contributor from India: Rails 7, Rails 7.1, and Ruby 3.1 guides.';
 const url = `${AppConfig.site_url}/blogs/`;
 
 const breadcrumbs = [
-  { name: 'Home', url: AppConfig.site_url },
+  { name: 'Home', url: `${AppConfig.site_url}/` },
   { name: 'Blogs', url: url },
 ];
+
+const itemList = {
+  name: 'Ruby on Rails & Web Development Articles by Akhil G Krishnan',
+  items: sortedPosts.map((post) => ({
+    name: post.data.title,
+    description: post.data.description,
+    url: post.data.url,
+    type: 'BlogPosting' as const,
+    datePublished: post.data.pubDate.toISOString(),
+  })),
+};
 ---
 
-<Base head={{ title, description, url, breadcrumbs }}>
+<Base head={{ title, description, url, breadcrumbs, collectionPage: true, itemList }}>
   <Section>
     <PaginationHeader
       title="Insights and Inspiration: The Blog"
@@ -43,6 +54,11 @@ const breadcrumbs = [
   </Section>
 
   <Section>
+    <h2 class="mb-6 font-mono text-2xl font-bold">
+      <span class="text-terminal-gray-500">## </span>
+      <span class="text-terminal-green">Published</span>
+      <span class="text-terminal-gray-300"> Articles</span>
+    </h2>
     <BlogGallery postList={sortedPosts} />
   </Section>
 
