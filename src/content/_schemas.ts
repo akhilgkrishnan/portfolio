@@ -5,7 +5,7 @@ export const postSchema = z.object({
   title: z.string(),
   description: z.string(),
   pubDate: z.date(),
-  url: z.string(),
+  url: z.string().optional(),
   imgSrc: z.string(),
   imgAlt: z.string(),
 });

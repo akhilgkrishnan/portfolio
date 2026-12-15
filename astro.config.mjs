@@ -2,6 +2,24 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import robotsTxt from 'astro-robots-txt';
+import fs from 'node:fs';
+import path from 'node:path';
+
+// External stub posts link out to the Saeloun blog and are marked noindex.
+// Native posts (no external `url:` in frontmatter) should be included in the sitemap.
+const externalBlogSlugs = new Set(
+  fs
+    .readdirSync(path.resolve('./src/content/post'))
+    .filter((file) => file.endsWith('.md'))
+    .filter((file) => {
+      const content = fs.readFileSync(
+        path.resolve('./src/content/post', file),
+        'utf-8'
+      );
+      return /^url:\s*\S+/m.test(content);
+    })
+    .map((file) => file.replace(/\.md$/, '').replace(/\./g, ''))
+);
 
 // https://astro.build/config
 export default defineConfig({
@@ -18,8 +36,13 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      // Post pages are stubs that link to the full article on the Saeloun blog
-      filter: (page) => !/\/blogs\/[^/]+\/$/.test(page),
+      filter: (page) => {
+        const match = page.match(/\/blogs\/([^/]+)\/$/);
+        if (match && externalBlogSlugs.has(match[1])) {
+          return false;
+        }
+        return true;
+      },
     }),
     robotsTxt({
       policy: [

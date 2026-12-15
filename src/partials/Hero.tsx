@@ -85,7 +85,7 @@ const Hero = () => (
                   &{' '}
                   <a
                     className="terminal-link"
-                    href="https://arc.net/l/quote/istxqczd"
+                    href="https://rubyonrails.org/community"
                     target="_blank"
                     rel="noopener noreferrer"
                   >

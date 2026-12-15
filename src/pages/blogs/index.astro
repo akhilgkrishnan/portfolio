@@ -29,7 +29,7 @@ const itemList = {
   items: sortedPosts.map((post) => ({
     name: post.data.title,
     description: post.data.description,
-    url: post.data.url,
+    url: post.data.url || `${AppConfig.site_url}/blogs/${post.id}/`,
     type: 'BlogPosting' as const,
     datePublished: post.data.pubDate.toISOString(),
   })),

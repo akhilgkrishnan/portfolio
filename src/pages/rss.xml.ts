@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
-import type { APIContext } from 'astro';
 import { AppConfig } from '@utils/AppConfig';
+import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
 
 export async function GET(context: APIContext) {
@@ -14,7 +14,7 @@ export async function GET(context: APIContext) {
       title: post.data.title,
       pubDate: post.data.pubDate,
       description: post.data.description,
-      link: post.data.url,
+      link: post.data.url || `${AppConfig.site_url}/blogs/${post.id}/`,
     })),
     customData: `<language>en-us</language>`,
   });

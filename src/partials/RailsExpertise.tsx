@@ -30,26 +30,38 @@ const RailsExpertise = () => (
         <span className="terminal-title">expertise.md</span>
       </div>
       <div className="space-y-4 p-6 font-mono text-sm leading-relaxed text-terminal-gray-400">
-        <p>
-          <strong className="text-terminal-green">Akhil G Krishnan</strong>{' '}
-          (also known as{' '}
-          <strong className="text-terminal-green">Akhil Krishnan</strong>) is a{' '}
-          <strong className="text-terminal-emerald">
-            Ruby on Rails developer from Kerala, India
-          </strong>{' '}
-          with 6+ years of experience building scalable full-stack web
-          applications in Ruby on Rails, React.js, TypeScript, and PostgreSQL.
-          He currently works as a Senior Software Developer at{' '}
-          <a
-            href="https://www.saeloun.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="terminal-link"
-          >
-            Saeloun
-          </a>
-          .
-        </p>
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+          <img
+            src="/profile-pic.png"
+            alt="Akhil G Krishnan (Akhil Krishnan) — Ruby on Rails Developer and Core Contributor from Kerala, India"
+            width={96}
+            height={96}
+            loading="lazy"
+            className="size-24 shrink-0 rounded border border-terminal-gray-700 object-cover"
+          />
+          <p>
+            <strong className="text-terminal-green">Akhil G Krishnan</strong>{' '}
+            (also known as{' '}
+            <strong className="text-terminal-green">Akhil Krishnan</strong>) is
+            a{' '}
+            <strong className="text-terminal-emerald">
+              Ruby on Rails developer from Kerala, India
+            </strong>{' '}
+            with 6+ years of experience building scalable full-stack web
+            applications in Ruby on Rails, React.js, TypeScript, and PostgreSQL.
+            He currently works as a Senior Software Developer at{' '}
+            <a
+              href="https://www.saeloun.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="terminal-link"
+            >
+              Saeloun
+            </a>{' '}
+            and holds a BTech in Computer Science and Engineering from
+            Providence College of Engineering, Chengannur.
+          </p>
+        </div>
 
         <div className="grid gap-4 md:grid-cols-2">
           <div className="rounded border border-terminal-gray-700 bg-base-200 p-4">
@@ -68,7 +80,7 @@ const RailsExpertise = () => (
               </a>
               , Akhil serves on the official{' '}
               <a
-                href="https://arc.net/l/quote/istxqczd"
+                href="https://rubyonrails.org/community"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="terminal-link"
@@ -93,7 +105,16 @@ const RailsExpertise = () => (
               <a href="/blogs/" className="terminal-link">
                 Ruby on Rails and Ruby tutorials
               </a>{' '}
-              covering Rails 7, Rails 7.1, and Ruby 3.1, and is an{' '}
+              on the{' '}
+              <a
+                href="https://blog.saeloun.com/author/akhil-g-krishnan"
+                target="_blank"
+                rel="me noopener noreferrer"
+                className="terminal-link"
+              >
+                Saeloun Blog
+              </a>
+              , and is an{' '}
               <a
                 href="https://ieeexplore.ieee.org/document/9325649"
                 target="_blank"

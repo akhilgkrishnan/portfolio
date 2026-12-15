@@ -8,13 +8,15 @@ interface BlogCardProps {
 const BlogCard = (props: BlogCardProps) => {
   const { blog } = props;
   const dateStr = format(new Date(blog.data.pubDate), 'yyyy-MM-dd');
+  const isExternal = Boolean(blog.data.url);
+  const href = blog.data.url || `/blogs/${blog.id}/`;
 
   return (
     <a
       className="block transition-transform hover:-translate-y-1"
-      href={blog.data.url}
-      target="_blank"
-      rel="noopener noreferrer"
+      href={href}
+      target={isExternal ? '_blank' : undefined}
+      rel={isExternal ? 'noopener noreferrer' : undefined}
     >
       <div className="terminal-window h-full transition-all duration-200 hover:shadow-terminal-emerald">
         <div className="terminal-header">
@@ -46,7 +48,9 @@ const BlogCard = (props: BlogCardProps) => {
           {/* Date as metadata */}
           <div className="mt-1 text-xs text-terminal-gray-500">
             <span>published: </span>
-            <span className="text-terminal-emerald">{format(new Date(blog.data.pubDate), 'LLL d, yyyy')}</span>
+            <span className="text-terminal-emerald">
+              {format(new Date(blog.data.pubDate), 'LLL d, yyyy')}
+            </span>
           </div>
 
           {/* Description as comment */}

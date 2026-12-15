@@ -98,7 +98,7 @@ export const personEntity = {
     'MrAkhilG',
   ],
   disambiguatingDescription:
-    'Indian Ruby on Rails developer, Ruby on Rails core contributor, and Rails Issues Triage Team member from Kerala, India with 6+ years of full-stack engineering experience.',
+    'Indian Ruby on Rails developer, Ruby on Rails core contributor, and Rails Issues Triage Team member from Kerala, India. Senior Software Developer at Saeloun and Providence College of Engineering, Chengannur alumnus with 6+ years of full-stack engineering experience.',
   description:
     'Akhil G Krishnan (Akhil Krishnan) is a Ruby on Rails developer and core contributor from Kerala, India, and a Rails Issues Triage Team member. Senior Software Developer at Saeloun with 6+ years of experience in Ruby on Rails, React.js, and open source.',
   url: `${SITE_URL}/`,
@@ -108,13 +108,13 @@ export const personEntity = {
   sameAs: [
     'https://github.com/akhilgkrishnan',
     'https://contributors.rubyonrails.org/contributors/akhil-g-krishnan/commits',
+    'https://blog.saeloun.com/author/akhil-g-krishnan',
     'https://linkedin.com/in/akhilgkrishnan',
     'https://twitter.com/mrakhilg',
     'https://stackoverflow.com/users/10321356/akhil-g-krishnan',
     'https://scholar.google.com/citations?user=RHT03hwAAAAJ&hl=en',
     'https://akhilgkrishnan.github.io',
     'https://facebook.com/akhilmnr',
-    'https://facebook.com/akhilgkrishnan9800',
     'https://instagram.com/akhilgkrishnan',
     'https://in.pinterest.com/akhilgkrishnan/',
     'https://www.threads.net/@akhilgkrishnan',
@@ -135,7 +135,7 @@ export const personEntity = {
     {
       '@type': 'Organization',
       name: 'Rails Issues Triage Team',
-      url: 'https://rubyonrails.org',
+      url: 'https://rubyonrails.org/community',
       description: 'Official Ruby on Rails framework issues triage team',
     },
     {
@@ -160,7 +160,6 @@ export const personEntity = {
     'First Prize - Quriocity Quiz Competition, Providence College of Engineering (2019)',
     'Third Prize - State Level G-Tec IT Quiz Championship (2017)',
   ],
-  subjectOf: { '@id': IEEE_PAPER_ID },
   knowsAbout: [
     {
       '@type': 'Thing',
