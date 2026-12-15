@@ -7,7 +7,9 @@ imgSrc: '/assets/images/blogs/google-knowledge-graph.svg'
 imgAlt: 'Google Knowledge Graph and Schema.org Person entity diagram'
 ---
 
-When you search for **Akhil G Krishnan** on Google, you'll see a [Google Knowledge Panel](https://www.google.com/search?kgmid=/g/11ckvf417j&q=Akhil+G+Krishnan) on the right side of the search results (or at the top on mobile).
+When you search for **Akhil G Krishnan** on Google, you'll see a [Google Knowledge Panel](https://www.google.com/search?kgmid=/g/11ckvf417j&q=Akhil+G+Krishnan) alongside the search results:
+
+![Live Google Knowledge Panel for Akhil G Krishnan showing Entity Home akhilgkrishnan.me, Software developer subtitle, About card, AI Overview, and verified social profiles](/assets/images/blogs/google-knowledge-panel-screenshot.jpg)
 
 A lot of developers assume you need a Wikipedia page to get a Knowledge Panel. You don't. Google's Knowledge Graph is an entity database built from structured data, authoritative third-party corroboration, and consistent identity signals across the web.
 
