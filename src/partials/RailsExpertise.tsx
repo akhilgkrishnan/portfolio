@@ -114,6 +114,13 @@ const RailsExpertise = () => (
               >
                 Saeloun Blog
               </a>
+              , shares developer SEO guides like{' '}
+              <a
+                href="/blogs/how-to-get-a-google-knowledge-panel/"
+                className="terminal-link"
+              >
+                how to get a Google Knowledge Panel
+              </a>
               , and is an{' '}
               <a
                 href="https://ieeexplore.ieee.org/document/9325649"

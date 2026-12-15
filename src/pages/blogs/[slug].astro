@@ -24,6 +24,7 @@ const { Content } = await render(post);
 const content = {
   ...post.data,
   pubDate: post.data.pubDate.toISOString(),
+  updatedDate: post.data.updatedDate?.toISOString(),
 };
 ---
 

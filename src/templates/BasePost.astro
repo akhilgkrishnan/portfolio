@@ -7,6 +7,11 @@ import type { IFrontmatter } from 'astro-boilerplate-components';
 
 interface BlogPostFrontmatter extends IFrontmatter {
   url?: string;
+  seoTitle?: string;
+  keywords?: string;
+  updatedDate?: string;
+  ogImage?: string;
+  faqs?: { question: string; answer: string }[];
 }
 export interface Props {
   content: BlogPostFrontmatter;
@@ -14,7 +19,12 @@ export interface Props {
 
 const { content } = Astro.props as Props;
 const isExternalStub = Boolean(content.url);
-const title = `${content.title} - ${AppConfig.site_name}`;
+const title = content.seoTitle || `${content.title} - ${AppConfig.site_name}`;
+const nativeOgImage = content.ogImage
+  ? content.ogImage.startsWith('http')
+    ? content.ogImage
+    : `${AppConfig.site_url}${content.ogImage}`
+  : AppConfig.ogImage;
 const ogImage = isExternalStub
   ? `https://graphigen.vercel.app/api/og?author=Akhil%20G%20Krishnan&title=${encodeURIComponent(
       content.title
@@ -23,7 +33,7 @@ const ogImage = isExternalStub
     )}&image=${encodeURIComponent('https://blog.saeloun.com/images/og_logo.png')}&date=${encodeURIComponent(
       content.pubDate
     )}&type=blog.png`
-  : AppConfig.ogImage;
+  : nativeOgImage;
 
 const postPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const postUrl = `${AppConfig.site_url}${postPath}`;
@@ -39,17 +49,33 @@ const articleSchema = {
   url: postUrl,
   imageUrl: ogImage,
   datePublished: content.pubDate,
+  dateModified: content.updatedDate || content.pubDate,
+  keywords: content.keywords,
+  section: 'SEO & Web Development',
 };
 
 const articleMeta = {
   publishedTime: content.pubDate,
+  modifiedTime: content.updatedDate || content.pubDate,
   author: 'Akhil G Krishnan',
-  section: 'Technology',
+  section: 'SEO & Web Development',
 };
 ---
 
 <Base
-  head={{ title, description: content.description, ogImage, ogType: 'article', url: postUrl, noindex: isExternalStub, breadcrumbs, articleMeta, articleSchema }}
+  head={{
+    title,
+    description: content.description,
+    keywords: content.keywords,
+    ogImage,
+    ogType: 'article',
+    url: postUrl,
+    noindex: isExternalStub,
+    breadcrumbs,
+    articleMeta,
+    articleSchema,
+    faqs: content.faqs,
+  }}
 >
   <BlogPost frontmatter={content}>
     {isExternalStub ? (

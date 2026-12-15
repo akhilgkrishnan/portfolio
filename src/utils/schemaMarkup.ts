@@ -21,6 +21,11 @@ export interface SchemaItemEntry {
   programmingLanguages?: string[];
 }
 
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface PageJsonLdOptions {
   url: string;
   title: string;
@@ -34,7 +39,10 @@ export interface PageJsonLdOptions {
     imageUrl: string;
     datePublished: string;
     dateModified?: string;
+    keywords?: string;
+    section?: string;
   };
+  faqs?: FaqItem[];
   itemList?: {
     name: string;
     items: SchemaItemEntry[];
@@ -257,6 +265,8 @@ export function generateArticleSchema(article: {
   imageUrl: string;
   datePublished: string;
   dateModified?: string;
+  keywords?: string;
+  section?: string;
 }) {
   return {
     '@type': 'BlogPosting',
@@ -268,12 +278,30 @@ export function generateArticleSchema(article: {
     inLanguage: 'en',
     datePublished: article.datePublished,
     dateModified: article.dateModified || article.datePublished,
+    ...(article.keywords ? { keywords: article.keywords } : {}),
+    ...(article.section ? { articleSection: article.section } : {}),
     author: { '@id': PERSON_ID },
     publisher: { '@id': PERSON_ID },
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': `${article.url}#webpage`,
     },
+  };
+}
+
+// Generate FAQPage schema node for articles with FAQs
+export function generateFaqSchema(url: string, faqs: FaqItem[]) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
   };
 }
 
@@ -287,6 +315,7 @@ export function generatePageJsonLd(options: PageJsonLdOptions) {
     pageType = 'WebPage',
     breadcrumbs,
     articleSchema,
+    faqs,
     itemList,
     includePublication = false,
   } = options;
@@ -375,6 +404,10 @@ export function generatePageJsonLd(options: PageJsonLdOptions) {
 
   if (articleSchema) {
     graph.push(generateArticleSchema(articleSchema));
+  }
+
+  if (faqs && faqs.length > 0) {
+    graph.push(generateFaqSchema(url, faqs));
   }
 
   return {

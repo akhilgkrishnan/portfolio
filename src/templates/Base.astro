@@ -5,12 +5,17 @@ import '@styles/custom.css';
 import Footer from '@partials/Footer.astro';
 import Navbar from '@partials/Navbar.astro';
 import { AppConfig } from '@utils/AppConfig';
-import { generatePageJsonLd, type SchemaItemEntry } from '@utils/schemaMarkup';
+import {
+  generatePageJsonLd,
+  type FaqItem,
+  type SchemaItemEntry,
+} from '@utils/schemaMarkup';
 
 export interface Props {
   head: {
     title: string;
     description: string;
+    keywords?: string;
     ogImage?: string;
     ogType?: string;
     url?: string;
@@ -25,6 +30,7 @@ export interface Props {
     };
     articleMeta?: {
       publishedTime: string;
+      modifiedTime?: string;
       author: string;
       section?: string;
     };
@@ -35,7 +41,10 @@ export interface Props {
       imageUrl: string;
       datePublished: string;
       dateModified?: string;
+      keywords?: string;
+      section?: string;
     };
+    faqs?: FaqItem[];
   };
 }
 
@@ -43,6 +52,7 @@ const {
   head: {
     title,
     description,
+    keywords,
     ogImage,
     ogType,
     url,
@@ -54,6 +64,7 @@ const {
     itemList,
     articleMeta,
     articleSchema,
+    faqs,
   },
 } = Astro.props as Props;
 
@@ -71,6 +82,7 @@ const jsonLd = generatePageJsonLd({
   pageType,
   breadcrumbs,
   articleSchema,
+  faqs,
   itemList,
   includePublication,
 });
@@ -107,6 +119,7 @@ const jsonLd = generatePageJsonLd({
       <>
         <meta property="article:author" content={articleMeta.author} />
         <meta property="article:published_time" content={articleMeta.publishedTime} />
+        {articleMeta.modifiedTime && <meta property="article:modified_time" content={articleMeta.modifiedTime} />}
         {articleMeta.section && <meta property="article:section" content={articleMeta.section} />}
       </>
     )}
@@ -124,7 +137,7 @@ const jsonLd = generatePageJsonLd({
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={AppConfig.author} />
-    <meta name="keywords" content={AppConfig.keywords} />
+    <meta name="keywords" content={keywords || AppConfig.keywords} />
     <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Akhil G Krishnan Blog RSS Feed" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {!noindex && (
