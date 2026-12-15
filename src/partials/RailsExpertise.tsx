@@ -47,7 +47,7 @@ const RailsExpertise = () => (
             <strong className="text-terminal-emerald">
               Ruby on Rails developer from Kerala, India
             </strong>{' '}
-            with 6+ years of experience building scalable full-stack web
+            with 7+ years of experience building scalable full-stack web
             applications in Ruby on Rails, React.js, TypeScript, and PostgreSQL.
             He currently works as a Senior Software Developer at{' '}
             <a

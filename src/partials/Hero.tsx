@@ -66,7 +66,7 @@ const Hero = () => (
                 </p>
                 <p className="mt-2">
                   <span className="text-terminal-gray-500">{'// '}</span>
-                  6+ years of full-stack development experience
+                  7+ years of full-stack development experience
                 </p>
                 <p>
                   <span className="text-terminal-gray-500">{'// '}</span>

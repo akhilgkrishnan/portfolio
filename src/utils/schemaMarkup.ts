@@ -98,9 +98,9 @@ export const personEntity = {
     'MrAkhilG',
   ],
   disambiguatingDescription:
-    'Indian Ruby on Rails developer, Ruby on Rails core contributor, and Rails Issues Triage Team member from Kerala, India. Senior Software Developer at Saeloun and Providence College of Engineering, Chengannur alumnus with 6+ years of full-stack engineering experience.',
+    'Indian Ruby on Rails developer, Ruby on Rails core contributor, and Rails Issues Triage Team member from Kerala, India. Senior Software Developer at Saeloun and Providence College of Engineering, Chengannur alumnus with 7+ years of full-stack engineering experience.',
   description:
-    'Akhil G Krishnan (Akhil Krishnan) is a Ruby on Rails developer and core contributor from Kerala, India, and a Rails Issues Triage Team member. Senior Software Developer at Saeloun with 6+ years of experience in Ruby on Rails, React.js, and open source.',
+    'Akhil G Krishnan (Akhil Krishnan) is a Ruby on Rails developer and core contributor from Kerala, India, and a Rails Issues Triage Team member. Senior Software Developer at Saeloun with 7+ years of experience in Ruby on Rails, React.js, and open source.',
   url: `${SITE_URL}/`,
   email: 'mailto:hello@akhilgkrishnan.me',
   image: { '@id': PERSON_IMAGE_ID },
