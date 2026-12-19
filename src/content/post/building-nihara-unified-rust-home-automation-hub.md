@@ -8,7 +8,7 @@ pubDate: 2026-12-19T00:00:00Z
 updatedDate: 2026-12-19T00:00:00Z
 imgSrc: '/assets/images/blogs/nihara-home-automation.svg'
 imgAlt: 'Nihara unified local Rust and Axum home automation hub architecture diagram'
-ogImage: '/assets/images/blogs/nihara-dashboard-screenshot.png'
+ogImage: '/assets/images/blogs/nihara-dashboard-screenshot.jpg'
 faqs:
   - question: 'Why build a custom home automation app instead of using vendor apps?'
     answer: 'Every smart device brand ships its own separate mobile app, login flow, and cloud service. Managing CCTV cameras, Atomberg fans, a Panasonic AC, WiZ smart lights, indoor cameras, and a TCL Smart TV meant jumping across 6–7 different apps just to do basic daily actions like turning off everything before bed.'
@@ -41,7 +41,7 @@ I didn't want seven apps to run one house. I wanted **one fast, local-first app*
 
 That's how **Nihara (നിഹാര)** was born.
 
-![Nihara (നിഹാര) unified smart home dashboard showing Quick Scenes, Atomberg fans, Panasonic AC, TCL Smart TV, WiZ smart light, Tapo and Xiaomi cameras, and the floating AI assistant](/assets/images/blogs/nihara-dashboard-screenshot.png)
+![Nihara (നിഹാര) unified smart home dashboard showing Quick Scenes, Atomberg fans, Panasonic AC, TCL Smart TV, WiZ smart light, Tapo and Xiaomi cameras, and the floating AI assistant](/assets/images/blogs/nihara-dashboard-screenshot.jpg)
 
 ### Table of Contents
 
