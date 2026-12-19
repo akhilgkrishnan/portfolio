@@ -6,20 +6,37 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 // External stub posts link out to the Saeloun blog and are marked noindex.
-// Native posts (no external `url:` in frontmatter) should be included in the sitemap.
-const externalBlogSlugs = new Set(
-  fs
-    .readdirSync(path.resolve('./src/content/post'))
-    .filter((file) => file.endsWith('.md'))
-    .filter((file) => {
-      const content = fs.readFileSync(
-        path.resolve('./src/content/post', file),
-        'utf-8'
-      );
-      return /^url:\s*\S+/m.test(content);
-    })
-    .map((file) => file.replace(/\.md$/, '').replace(/\./g, ''))
-);
+// Native posts (no external `url:` in frontmatter) should be included in the sitemap
+// along with their frontmatter `updatedDate` / `pubDate` as `<lastmod>`.
+const postFiles = fs
+  .readdirSync(path.resolve('./src/content/post'))
+  .filter((file) => file.endsWith('.md'));
+
+const externalBlogSlugs = new Set();
+const postLastmodBySlug = new Map();
+
+for (const file of postFiles) {
+  const content = fs.readFileSync(
+    path.resolve('./src/content/post', file),
+    'utf-8'
+  );
+  const slug = file.replace(/\.md$/, '').replace(/\./g, '');
+  if (/^url:\s*\S+/m.test(content)) {
+    externalBlogSlugs.add(slug);
+    continue;
+  }
+  const updatedMatch = content.match(/^updatedDate:\s*['"]?([^'"\n]+)['"]?/m);
+  const pubMatch = content.match(/^pubDate:\s*['"]?([^'"\n]+)['"]?/m);
+  const rawDate = (updatedMatch?.[1] || pubMatch?.[1] || '').trim();
+  if (rawDate) {
+    const parsed = new Date(rawDate);
+    if (!Number.isNaN(parsed.getTime())) {
+      postLastmodBySlug.set(slug, parsed.toISOString());
+    }
+  }
+}
+
+const buildLastmod = new Date().toISOString();
 
 // https://astro.build/config
 export default defineConfig({
@@ -42,6 +59,15 @@ export default defineConfig({
           return false;
         }
         return true;
+      },
+      serialize(item) {
+        const match = item.url.match(/\/blogs\/([^/]+)\/$/);
+        if (match && postLastmodBySlug.has(match[1])) {
+          item.lastmod = postLastmodBySlug.get(match[1]);
+        } else {
+          item.lastmod = buildLastmod;
+        }
+        return item;
       },
     }),
     robotsTxt({

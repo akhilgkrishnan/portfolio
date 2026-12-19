@@ -4,6 +4,7 @@ title: 'Building Nihara: One Local Rust App for All My Smart Home Devices'
 seoTitle: 'Building Nihara: A Unified Rust Home Automation Hub for Multi-Brand Devices'
 description: 'Why I built Nihara (നിഹാര), a local-first Rust and Axum home automation hub to control my CCTV cameras, Atomberg fans, Panasonic AC, WiZ lights, and TCL Smart TV from one app—without juggling seven vendor apps.'
 keywords: 'Nihara home automation, Rust home automation, local smart home hub, Axum Tokio smart home, Atomberg local UDP, Panasonic MirAIe MQTT, WiZ UDP control, CP Plus CCTV go2rtc, unified smart home app, Raspberry Pi home automation, MCP smart home server, Akhil G Krishnan, Akhil Krishnan'
+section: 'Rust & Home Automation'
 pubDate: 2026-12-19T00:00:00Z
 updatedDate: 2026-12-19T00:00:00Z
 imgSrc: '/assets/images/blogs/nihara-home-automation.svg'

@@ -9,6 +9,7 @@ interface BlogPostFrontmatter extends IFrontmatter {
   url?: string;
   seoTitle?: string;
   keywords?: string;
+  section?: string;
   updatedDate?: string;
   ogImage?: string;
   faqs?: { question: string; answer: string }[];
@@ -43,6 +44,8 @@ const breadcrumbs = [
   { name: content.title, url: postUrl },
 ];
 
+const section = content.section || 'Software Engineering';
+
 const articleSchema = {
   title: content.title,
   description: content.description,
@@ -51,14 +54,14 @@ const articleSchema = {
   datePublished: content.pubDate,
   dateModified: content.updatedDate || content.pubDate,
   keywords: content.keywords,
-  section: 'SEO & Web Development',
+  section,
 };
 
 const articleMeta = {
   publishedTime: content.pubDate,
   modifiedTime: content.updatedDate || content.pubDate,
   author: 'Akhil G Krishnan',
-  section: 'SEO & Web Development',
+  section,
 };
 ---
 
@@ -66,7 +69,6 @@ const articleMeta = {
   head={{
     title,
     description: content.description,
-    keywords: content.keywords,
     ogImage,
     ogType: 'article',
     url: postUrl,

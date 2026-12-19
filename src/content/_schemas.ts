@@ -6,6 +6,7 @@ export const postSchema = z.object({
   seoTitle: z.string().optional(),
   description: z.string(),
   keywords: z.string().optional(),
+  section: z.string().optional(),
   pubDate: z.date(),
   updatedDate: z.date().optional(),
   url: z.string().optional(),

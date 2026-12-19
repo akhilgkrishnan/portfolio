@@ -4,6 +4,7 @@ title: How to Get a Google Knowledge Panel Without Wikipedia (Developer Guide)
 seoTitle: How to Get a Google Knowledge Panel Without Wikipedia (2026)
 description: Learn how to get a Google Knowledge Panel without Wikipedia. Step-by-step guide with Schema.org Person JSON-LD, Entity Home setup, and a real live example.
 keywords: how to get a Google Knowledge Panel, Google Knowledge Graph, Google Knowledge Panel without Wikipedia, create Google Knowledge Panel for yourself, Schema.org Person JSON-LD, Entity Home SEO, KGMID, claim Google Knowledge Panel, developer personal branding SEO, Akhil G Krishnan
+section: 'SEO & Web Development'
 pubDate: 2026-12-15T00:00:00Z
 updatedDate: 2026-12-15T00:00:00Z
 imgSrc: '/assets/images/blogs/google-knowledge-graph.svg'

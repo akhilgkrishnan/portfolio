@@ -15,7 +15,6 @@ export interface Props {
   head: {
     title: string;
     description: string;
-    keywords?: string;
     ogImage?: string;
     ogType?: string;
     url?: string;
@@ -52,7 +51,6 @@ const {
   head: {
     title,
     description,
-    keywords,
     ogImage,
     ogType,
     url,
@@ -137,7 +135,6 @@ const jsonLd = generatePageJsonLd({
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={AppConfig.author} />
-    <meta name="keywords" content={keywords || AppConfig.keywords} />
     <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Akhil G Krishnan Blog RSS Feed" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {!noindex && (
