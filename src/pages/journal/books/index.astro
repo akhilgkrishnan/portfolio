@@ -1,0 +1,254 @@
+---
+import BookCard from '@components/BookCard.astro';
+import Journal from '@templates/Journal.astro';
+import { AppConfig } from '@utils/AppConfig';
+import { getCollection } from 'astro:content';
+
+const bookEntries = await getCollection('books');
+const books = bookEntries.map((entry) => entry.data);
+
+const totalBooks = books.length;
+const englishCount = books.filter((b) => b.language === 'English').length;
+const malayalamCount = books.filter((b) => b.language === 'Malayalam').length;
+
+const languages = ['All', 'English', 'Malayalam'] as const;
+const categories = [
+  'All',
+  'Personal Growth',
+  'Finance',
+  'Philosophy',
+  'Fiction',
+  'Biography',
+] as const;
+
+const url = `${AppConfig.site_url}/journal/books/`;
+const title = `Bookshelf — Field Notes | Akhil G Krishnan (Akhil Krishnan)`;
+const description = `Personal book collection of Akhil G Krishnan (Akhil Krishnan) — ${totalBooks} English and Malayalam books across personal growth, finance, philosophy, fiction, and biography.`;
+
+const breadcrumbs = [
+  { name: 'Home', url: `${AppConfig.site_url}/` },
+  { name: 'Field Notes', url: `${AppConfig.site_url}/journal/` },
+  { name: 'Books', url },
+];
+
+const itemList = {
+  name: 'Personal Book Collection of Akhil G Krishnan',
+  items: books.map((book) => ({
+    name: book.titleEn ? `${book.title} (${book.titleEn})` : book.title,
+    type: 'Book' as const,
+    bookAuthor: book.author,
+    inLanguage: book.language === 'Malayalam' ? 'ml' : 'en',
+  })),
+};
+---
+
+<Journal
+  head={{
+    title,
+    description,
+    url,
+    breadcrumbs,
+    collectionPage: true,
+    itemList,
+  }}
+>
+  <section class="max-w-2xl">
+    <p class="font-hand text-2xl journal-accent">
+      From my physical shelf &amp; reading list
+    </p>
+    <h1 class="mt-1 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+      Bookshelf
+    </h1>
+    <p class="mt-3 text-base leading-relaxed journal-muted sm:text-lg">
+      Every book currently in my collection &mdash; a mix of habits, money,
+      stoicism, Indian &amp; translated fiction, and Malayalam classics.
+    </p>
+
+    <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs journal-muted">
+      <span>
+        <strong class="text-[var(--j-ink)]">{totalBooks}</strong> books
+      </span>
+      <span class="opacity-40">&middot;</span>
+      <span>
+        <strong class="text-[var(--j-ink)]">{englishCount}</strong> English
+      </span>
+      <span class="opacity-40">&middot;</span>
+      <span>
+        <strong class="text-[var(--j-ink)]">{malayalamCount}</strong> Malayalam
+      </span>
+      <span class="opacity-40">&middot;</span>
+      <span>
+        <strong class="text-[var(--j-ink)]">{categories.length - 1}</strong>{' '}
+        categories
+      </span>
+    </div>
+  </section>
+
+  <!-- Filter Controls -->
+  <section
+    aria-label="Filter books"
+    class="journal-surface mt-8 rounded-xl p-4 sm:p-5"
+  >
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mr-1 font-mono text-[11px] uppercase tracking-wider journal-muted">
+            Language:
+          </span>
+          {languages.map((lang) => (
+            <button
+              type="button"
+              data-filter-language={lang}
+              aria-pressed={lang === 'All' ? 'true' : 'false'}
+              class="journal-pill rounded-full px-3 py-1 font-mono text-xs"
+            >
+              {lang}
+            </button>
+          ))}
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mr-1 font-mono text-[11px] uppercase tracking-wider journal-muted">
+            Topic:
+          </span>
+          {categories.map((cat) => (
+            <button
+              type="button"
+              data-filter-category={cat}
+              aria-pressed={cat === 'All' ? 'true' : 'false'}
+              class="journal-pill rounded-full px-3 py-1 font-mono text-xs"
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div
+        id="books-count"
+        aria-live="polite"
+        class="shrink-0 font-mono text-xs journal-muted sm:self-end"
+      >
+        Showing <strong class="text-[var(--j-ink)]">{totalBooks}</strong> of{' '}
+        {totalBooks} books
+      </div>
+    </div>
+  </section>
+
+  <!-- Books Grid -->
+  <section class="mt-9" aria-label="Book collection">
+    <div
+      id="books-grid"
+      class="grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 lg:grid-cols-4"
+    >
+      {books.map((book) => <BookCard book={book} />)}
+    </div>
+
+    <div
+      id="books-empty-state"
+      class="journal-surface hidden rounded-xl px-6 py-12 text-center"
+    >
+      <p class="font-display text-lg font-semibold">
+        No books match that combination
+      </p>
+      <p class="mt-1 text-sm journal-muted">
+        Try switching the language or topic filter to see the rest of the shelf.
+      </p>
+      <button
+        type="button"
+        id="books-reset-btn"
+        class="mt-4 rounded-full px-4 py-2 font-mono text-xs font-medium"
+        style="background-color: var(--j-accent); color: #FBF8F1;"
+      >
+        Reset filters
+      </button>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var selectedLanguage = 'All';
+      var selectedCategory = 'All';
+
+      var langButtons = document.querySelectorAll('[data-filter-language]');
+      var catButtons = document.querySelectorAll('[data-filter-category]');
+      var cards = document.querySelectorAll('.book-card');
+      var countEl = document.getElementById('books-count');
+      var emptyEl = document.getElementById('books-empty-state');
+      var gridEl = document.getElementById('books-grid');
+      var resetBtn = document.getElementById('books-reset-btn');
+      var total = cards.length;
+
+      function applyFilters() {
+        var visible = 0;
+
+        cards.forEach(function (card) {
+          var lang = card.getAttribute('data-language');
+          var cat = card.getAttribute('data-category');
+          var matchLang =
+            selectedLanguage === 'All' || lang === selectedLanguage;
+          var matchCat =
+            selectedCategory === 'All' || cat === selectedCategory;
+          var show = matchLang && matchCat;
+
+          card.classList.toggle('hidden', !show);
+          if (show) visible += 1;
+        });
+
+        langButtons.forEach(function (btn) {
+          btn.setAttribute(
+            'aria-pressed',
+            btn.getAttribute('data-filter-language') === selectedLanguage
+              ? 'true'
+              : 'false'
+          );
+        });
+
+        catButtons.forEach(function (btn) {
+          btn.setAttribute(
+            'aria-pressed',
+            btn.getAttribute('data-filter-category') === selectedCategory
+              ? 'true'
+              : 'false'
+          );
+        });
+
+        if (countEl) {
+          countEl.innerHTML =
+            'Showing <strong class="text-[var(--j-ink)]">' +
+            visible +
+            '</strong> of ' +
+            total +
+            ' books';
+        }
+
+        if (emptyEl && gridEl) {
+          emptyEl.classList.toggle('hidden', visible !== 0);
+          gridEl.classList.toggle('hidden', visible === 0);
+        }
+      }
+
+      langButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedLanguage = btn.getAttribute('data-filter-language') || 'All';
+          applyFilters();
+        });
+      });
+
+      catButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedCategory = btn.getAttribute('data-filter-category') || 'All';
+          applyFilters();
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          selectedLanguage = 'All';
+          selectedCategory = 'All';
+          applyFilters();
+        });
+      }
+    })();
+  </script>
+</Journal>

@@ -1,0 +1,140 @@
+---
+import Journal from '@templates/Journal.astro';
+import { AppConfig } from '@utils/AppConfig';
+import { getCollection } from 'astro:content';
+
+const books = await getCollection('books');
+const totalBooks = books.length;
+const englishCount = books.filter((b) => b.data.language === 'English').length;
+const malayalamCount = books.filter(
+  (b) => b.data.language === 'Malayalam'
+).length;
+
+// Curated preview strip of covers for the hub card
+const previewIds = [
+  'atomic-habits',
+  'the-vegetarian',
+  'the-psychology-of-money',
+  'mans-search-for-meaning',
+  'mathilukal',
+  'the-alchemist',
+];
+const previewBooks = previewIds
+  .map((id) => books.find((b) => b.data.id === id))
+  .filter((b): b is NonNullable<typeof b> => Boolean(b && b.data.cover));
+
+const url = `${AppConfig.site_url}/journal/`;
+const title = `Field Notes — Personal Journal | Akhil G Krishnan (Akhil Krishnan)`;
+const description = `Personal side of Akhil G Krishnan (Akhil Krishnan) outside code — starting with a bookshelf of ${totalBooks} English & Malayalam books, with travel and notes to follow.`;
+
+const breadcrumbs = [
+  { name: 'Home', url: `${AppConfig.site_url}/` },
+  { name: 'Field Notes', url },
+];
+---
+
+<Journal head={{ title, description, url, breadcrumbs }}>
+  <section class="max-w-2xl">
+    <p class="font-hand text-2xl journal-accent">Outside the terminal</p>
+    <h1 class="mt-1 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+      Field Notes
+    </h1>
+    <p class="mt-4 text-lg leading-relaxed journal-muted">
+      A quiet corner of the site for life outside software engineering — the
+      books on my shelf, places I&rsquo;ve travelled, and personal notes worth
+      keeping.
+    </p>
+  </section>
+
+  <!-- Featured Bookshelf Card -->
+  <section class="mt-10">
+    <div class="journal-surface rounded-xl p-6 sm:p-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest journal-accent-2">
+            01 &middot; Live now
+          </span>
+          <h2 class="mt-1 font-display text-2xl font-bold sm:text-3xl">
+            Bookshelf
+          </h2>
+          <p class="mt-1.5 text-sm journal-muted">
+            {totalBooks} books on my physical shelf &amp; reading list &mdash;{' '}
+            {englishCount} English and {malayalamCount} Malayalam titles across
+            personal growth, finance, philosophy, fiction, and biography.
+          </p>
+        </div>
+
+        <a
+          href="/journal/books/"
+          class="inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 font-mono text-xs font-medium transition-opacity hover:opacity-90"
+          style="background-color: var(--j-accent); color: #FBF8F1;"
+        >
+          Browse all {totalBooks} books &rarr;
+        </a>
+      </div>
+
+      <div class="mt-7 grid grid-cols-3 gap-4 sm:grid-cols-6">
+        {previewBooks.map((book) => (
+          <a
+            href="/journal/books/"
+            class="group block"
+            title={`${book.data.title} — ${book.data.author}`}
+          >
+            <div class="journal-book-cover aspect-[2/3] w-full">
+              <img
+                src={book.data.cover}
+                alt={`${book.data.title} by ${book.data.author}`}
+                width={200}
+                height={300}
+                loading="eager"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming Sections -->
+  <section class="mt-10">
+    <h2 class="font-mono text-xs uppercase tracking-widest journal-muted">
+      More chapters coming soon
+    </h2>
+    <div class="mt-4 grid gap-4 sm:grid-cols-3">
+      <div class="journal-surface rounded-xl p-5 opacity-85">
+        <div class="flex items-center justify-between font-mono text-xs journal-muted">
+          <span>02</span>
+          <span>coming soon</span>
+        </div>
+        <h3 class="mt-2 font-display text-lg font-semibold">Travel &amp; Map</h3>
+        <p class="mt-1 text-sm journal-muted">
+          Backpacking logs, routes, and stamped country notes.
+        </p>
+      </div>
+
+      <div class="journal-surface rounded-xl p-5 opacity-85">
+        <div class="flex items-center justify-between font-mono text-xs journal-muted">
+          <span>03</span>
+          <span>coming soon</span>
+        </div>
+        <h3 class="mt-2 font-display text-lg font-semibold">Films</h3>
+        <p class="mt-1 text-sm journal-muted">
+          Memorable movies and short thoughts after the credits roll.
+        </p>
+      </div>
+
+      <div class="journal-surface rounded-xl p-5 opacity-85">
+        <div class="flex items-center justify-between font-mono text-xs journal-muted">
+          <span>04</span>
+          <span>coming soon</span>
+        </div>
+        <h3 class="mt-2 font-display text-lg font-semibold">Notes &amp; Photos</h3>
+        <p class="mt-1 text-sm journal-muted">
+          Personal essays and photo sets from the road.
+        </p>
+      </div>
+    </div>
+  </section>
+</Journal>

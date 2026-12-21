@@ -1,5 +1,5 @@
-import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
+import { defineCollection } from 'astro:content';
 
 import { bookSchema, postSchema, projectSchema } from './content/_schemas';
 
