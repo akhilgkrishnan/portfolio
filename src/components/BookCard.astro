@@ -26,9 +26,9 @@ const { book } = Astro.props;
       />
     ) : (
       <div
-        class="flex h-full w-full flex-col justify-between border border-[var(--j-border)] bg-gradient-to-br from-[#2F5D62] to-[#1D3B3F] p-4 text-[#F5EFE3]"
+        class="flex h-full w-full flex-col justify-between border border-[var(--j-border)] bg-gradient-to-br from-[#2F5D62] to-[#1D3B3F] p-3.5 text-[#F5EFE3] sm:p-4"
       >
-        <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest opacity-80">
+        <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 font-mono text-[9px] uppercase tracking-wider opacity-80 sm:text-[10px]">
           <span>{book.language}</span>
           <span>{book.category}</span>
         </div>

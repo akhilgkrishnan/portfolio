@@ -88,6 +88,15 @@
   color: #1e1b16;
 }
 
+.journal-cta {
+  background-color: var(--j-accent);
+  color: #fbf8f1;
+}
+
+[data-theme='journal-night'] .journal-cta {
+  color: #1e1b16;
+}
+
 .journal-book-cover {
   box-shadow: var(--j-book-shadow);
   position: relative;
