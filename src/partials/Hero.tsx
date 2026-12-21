@@ -11,7 +11,7 @@ const Hero = () => (
           <img
             className="size-64 md:size-80"
             src="/assets/images/avatar.webp"
-            alt="Akhil G Krishnan (Akhil Krishnan) - Ruby on Rails Developer from India"
+            alt="Akhil G Krishnan - Ruby on Rails Developer from India"
             width={320}
             height={320}
             loading="eager"
@@ -31,9 +31,6 @@ const Hero = () => (
             </div>
             <h1 className="text-2xl font-bold">
               <span className="text-terminal-green">Akhil G Krishnan</span>
-              <span className="ml-2 text-base font-normal text-terminal-gray-400">
-                (Akhil Krishnan)
-              </span>
               <span className="wave ml-2">👋</span>
             </h1>
             <p className="text-sm text-terminal-gray-500">

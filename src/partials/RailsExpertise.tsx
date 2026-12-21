@@ -33,16 +33,14 @@ const RailsExpertise = () => (
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
           <img
             src="/profile-pic.png"
-            alt="Akhil G Krishnan (Akhil Krishnan) — Ruby on Rails Developer and Core Contributor from Kerala, India"
+            alt="Akhil G Krishnan — Ruby on Rails Developer and Core Contributor from Kerala, India"
             width={96}
             height={96}
             loading="lazy"
             className="size-24 shrink-0 rounded border border-terminal-gray-700 object-cover"
           />
           <p>
-            <strong className="text-terminal-green">Akhil G Krishnan</strong>{' '}
-            (also known as{' '}
-            <strong className="text-terminal-green">Akhil Krishnan</strong>) is
+            <strong className="text-terminal-green">Akhil G Krishnan</strong> is
             a{' '}
             <strong className="text-terminal-emerald">
               Ruby on Rails developer from Kerala, India
