@@ -3,17 +3,30 @@ import type { BookItem } from '../content/_schemas';
 
 interface Props {
   book: BookItem;
+  index: number;
 }
 
-const { book } = Astro.props;
+const { book, index } = Astro.props;
+const catalogNo = String(index + 1).padStart(2, '0');
+const isMalayalam = book.language === 'Malayalam';
+
+const clothPalette: Record<BookItem['category'], string> = {
+  Philosophy: 'from-[#2A3B3C] to-[#1A2627]',
+  Finance: 'from-[#3A2E26] to-[#241C17]',
+  'Personal Growth': 'from-[#2F4538] to-[#1C2B22]',
+  Fiction: 'from-[#5A2622] to-[#391614]',
+  Biography: 'from-[#2D3346] to-[#1B1F2C]',
+};
+const clothBg = clothPalette[book.category];
 ---
 
 <article
   class="book-card group flex flex-col"
   data-language={book.language}
   data-category={book.category}
+  data-search={`${book.title} ${book.titleEn || ''} ${book.author}`.toLowerCase()}
 >
-  <div class="journal-book-cover aspect-[2/3] w-full bg-[var(--j-card)]">
+  <div class="j-book-cover aspect-[2/3] w-full bg-[var(--j-surface)]">
     {book.cover ? (
       <img
         src={book.cover}
@@ -26,61 +39,67 @@ const { book } = Astro.props;
       />
     ) : (
       <div
-        class="flex h-full w-full flex-col justify-between border border-[var(--j-border)] bg-gradient-to-br from-[#2F5D62] to-[#1D3B3F] p-3.5 text-[#F5EFE3] sm:p-4"
+        class={`flex h-full w-full flex-col justify-between bg-gradient-to-br ${clothBg} p-3 text-[#F3EEE4] sm:p-4`}
       >
-        <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 font-mono text-[9px] uppercase tracking-wider opacity-80 sm:text-[10px]">
-          <span>{book.language}</span>
-          <span>{book.category}</span>
-        </div>
-        <div class="my-auto border-y border-[#F5EFE3]/25 py-4 text-center">
-          <div class="font-display text-lg font-bold leading-snug">
-            {book.title}
+        <div class="flex h-full w-full flex-col justify-between border border-[#F3EEE4]/30 p-2.5 sm:p-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 font-mono text-[9px] uppercase tracking-[0.14em] opacity-75">
+            <span>No. {catalogNo}</span>
+            <span>{isMalayalam ? 'ML' : 'EN'}</span>
           </div>
-          {book.titleEn && (
-            <div class="mt-1 text-xs italic opacity-80">{book.titleEn}</div>
-          )}
-        </div>
-        <div class="text-center font-mono text-[11px] tracking-wide opacity-85">
-          {book.author}
+
+          <div class="my-auto py-3 text-center">
+            <div
+              lang={isMalayalam ? 'ml' : undefined}
+              class="font-display text-base font-semibold leading-snug sm:text-lg"
+            >
+              {book.title}
+            </div>
+            {book.titleEn && (
+              <div class="mt-1.5 font-serif text-[11px] italic opacity-80">
+                {book.titleEn}
+              </div>
+            )}
+          </div>
+
+          <div class="border-t border-[#F3EEE4]/25 pt-2 text-center font-mono text-[9px] uppercase tracking-[0.12em] opacity-80">
+            {book.author}
+          </div>
         </div>
       </div>
     )}
   </div>
 
-  <div class="mt-3 flex flex-1 flex-col">
-    <h3 class="font-display text-[15px] font-semibold leading-snug text-[var(--j-ink)]">
-      {book.title}
-    </h3>
-    {book.titleEn && (
-      <p class="mt-0.5 text-xs italic journal-muted">{book.titleEn}</p>
-    )}
-    <p class="mt-1 text-sm journal-muted">{book.author}</p>
-
-    <div class="mt-2.5 flex flex-wrap items-center gap-1.5 pt-0.5">
-      <span
-        class="rounded px-1.5 py-0.5 font-mono text-[10px] tracking-tight"
-        style="background-color: var(--j-accent-2-soft); color: var(--j-accent-2);"
-      >
+  <div class="mt-3.5 flex flex-1 flex-col">
+    <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em] j-subtle">
+      <span>{catalogNo}</span>
+      <span class="truncate">
         {book.category}
+        {isMalayalam ? ' · ML' : ''}
       </span>
-      {book.language === 'Malayalam' && (
-        <span
-          class="rounded px-1.5 py-0.5 font-mono text-[10px] tracking-tight"
-          style="background-color: var(--j-accent-soft); color: var(--j-accent);"
-        >
-          Malayalam
-        </span>
-      )}
-      {book.rating !== undefined && (
-        <span class="font-mono text-[10px] journal-muted">
-          ★ {book.rating}/5
-        </span>
-      )}
     </div>
 
+    <h3
+      lang={isMalayalam ? 'ml' : undefined}
+      class="mt-1.5 font-display text-lg font-semibold leading-snug text-[var(--j-ink)]"
+    >
+      {book.title}
+    </h3>
+
+    {book.titleEn && (
+      <p class="mt-0.5 text-xs italic j-subtle">{book.titleEn}</p>
+    )}
+
+    <p class="mt-1 text-sm italic j-muted">{book.author}</p>
+
+    {book.rating !== undefined && (
+      <p class="mt-1.5 font-mono text-[10px] tracking-wider j-accent">
+        {book.rating} / 5
+      </p>
+    )}
+
     {book.note && (
-      <p class="mt-2 border-l-2 border-[var(--j-border)] pl-2.5 text-xs italic journal-muted">
-        {book.note}
+      <p class="mt-2.5 border-l border-[var(--j-rule)] pl-2.5 text-xs leading-relaxed italic j-muted">
+        &ldquo;{book.note}&rdquo;
       </p>
     )}
   </div>

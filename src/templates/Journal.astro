@@ -91,14 +91,14 @@ const isJournalHome =
     {!noindex && <link rel="canonical" href={pageUrl} />}
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
     <link rel="apple-touch-icon" href="/assets/images/favicon.png" />
-    <meta name="theme-color" content="#F5EFE3" />
+    <meta name="theme-color" content="#F7F4EE" />
 
-    <!-- Journal Typography (loaded only on /journal/ pages) -->
+    <!-- Editorial Typography (loaded only on /journal/ pages) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+Malayalam:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif+Malayalam:wght@400;600;700&display=swap"
     />
 
     <script
@@ -107,87 +107,107 @@ const isJournalHome =
       set:html={JSON.stringify(jsonLd)}
     />
 
-    <!-- Independent Journal theme initialization (does not affect terminal dev site) -->
+    <!-- Independent Journal theme initialization -->
     <script is:inline>
       (function () {
-        var saved = sessionStorage.getItem('journal-theme') || 'journal';
+        var saved = 'journal';
+        try {
+          saved = sessionStorage.getItem('journal-theme') || 'journal';
+        } catch (e) {}
         document.documentElement.setAttribute('data-theme', saved);
       })();
     </script>
   </head>
 
   <body class="min-h-screen antialiased">
-    <header class="border-b journal-border">
-      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-5">
-        <div class="flex items-center gap-4">
-          <a
-            href="/"
-            class="font-mono text-xs journal-muted transition-colors hover:text-[var(--j-accent)]"
-          >
-            &larr; developer site
-          </a>
-          <span class="journal-muted opacity-40" aria-hidden="true">/</span>
+    <!-- Editorial Masthead -->
+    <header class="mx-auto max-w-6xl px-6 pt-6 sm:px-8">
+      <!-- Top utility bar -->
+      <div class="flex items-center justify-between pb-4 font-mono text-[11px] tracking-widest uppercase j-subtle">
+        <a
+          href="/"
+          class="transition-colors hover:text-[var(--j-ink)]"
+        >
+          &larr; akhilgkrishnan.me
+        </a>
+        <span class="hidden sm:inline">Ex Libris &middot; Kerala, IN</span>
+        <button
+          type="button"
+          data-journal-theme-toggle
+          aria-label="Toggle day or night reading mode"
+          class="uppercase tracking-widest transition-colors hover:text-[var(--j-ink)]"
+        >
+          <span data-j-sun class="hidden">Daylight</span>
+          <span data-j-moon>Night Study</span>
+        </button>
+      </div>
+
+      <div class="j-double-rule"></div>
+
+      <!-- Masthead title & navigation -->
+      <div class="flex flex-col items-start justify-between gap-4 border-b j-rule py-5 sm:flex-row sm:items-baseline">
+        <div class="flex items-baseline gap-3">
           <a
             href="/journal/"
-            class="font-display text-xl font-bold tracking-tight transition-colors hover:text-[var(--j-accent)]"
+            class="font-display text-3xl font-semibold tracking-tight transition-colors hover:text-[var(--j-accent)] sm:text-4xl"
           >
             Field Notes
           </a>
+          <span class="hidden font-display text-lg italic j-subtle md:inline">
+            of Akhil G Krishnan
+          </span>
         </div>
 
-        <nav aria-label="Journal navigation" class="flex items-center gap-5">
+        <nav aria-label="Journal navigation" class="flex items-center gap-7 font-mono text-[11px] uppercase tracking-[0.16em]">
           <a
             href="/journal/"
-            class={`text-sm transition-colors hover:text-[var(--j-accent)] ${
-              isJournalHome ? 'font-semibold text-[var(--j-accent)]' : 'journal-muted'
+            aria-current={isJournalHome ? 'page' : undefined}
+            class={`pb-1 transition-colors hover:text-[var(--j-ink)] ${
+              isJournalHome
+                ? 'border-b border-[var(--j-accent)] text-[var(--j-ink)]'
+                : 'j-muted'
             }`}
           >
-            Overview
+            I. Index
           </a>
           <a
             href="/journal/books/"
-            class={`text-sm transition-colors hover:text-[var(--j-accent)] ${
-              isBooks ? 'font-semibold text-[var(--j-accent)]' : 'journal-muted'
+            aria-current={isBooks ? 'page' : undefined}
+            class={`pb-1 transition-colors hover:text-[var(--j-ink)] ${
+              isBooks
+                ? 'border-b border-[var(--j-accent)] text-[var(--j-ink)]'
+                : 'j-muted'
             }`}
           >
-            Books
+            II. Library
           </a>
-          <button
-            type="button"
-            data-journal-theme-toggle
-            aria-label="Toggle journal light or dark theme"
-            class="inline-flex items-center gap-1.5 rounded-full border journal-border px-3 py-1 font-mono text-xs journal-muted transition-colors hover:border-[var(--j-accent)] hover:text-[var(--j-ink)]"
-          >
-            <span data-j-sun class="hidden">☀ Day</span>
-            <span data-j-moon>☾ Night</span>
-          </button>
         </nav>
       </div>
     </header>
 
-    <main id="main-content" class="mx-auto max-w-5xl px-5 py-10 sm:py-14">
+    <main id="main-content" class="mx-auto max-w-6xl px-6 py-12 sm:px-8 sm:py-16">
       <slot />
     </main>
 
-    <footer class="mt-16 border-t journal-border">
-      <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-5 py-8 text-sm journal-muted sm:flex-row">
-        <p>
-          <span class="font-display font-semibold text-[var(--j-ink)]">Field Notes</span>
-          <span class="mx-2 opacity-40">&middot;</span>
-          Personal shelf &amp; notes by {AppConfig.author}
-        </p>
-        <a
-          href="/"
-          class="font-mono text-xs transition-colors hover:text-[var(--j-accent)]"
-        >
-          &larr; back to akhilgkrishnan.me
-        </a>
+    <footer class="mx-auto max-w-6xl px-6 pb-12 sm:px-8">
+      <div class="border-t j-rule pt-6">
+        <div class="flex flex-col items-start justify-between gap-3 font-mono text-[11px] tracking-wider uppercase j-subtle sm:flex-row sm:items-center">
+          <p>
+            Field Notes &mdash; {AppConfig.author} &middot; Set in Cormorant Garamond &amp; Newsreader
+          </p>
+          <a
+            href="/"
+            class="transition-colors hover:text-[var(--j-ink)]"
+          >
+            Return to Engineering Portfolio &rarr;
+          </a>
+        </div>
       </div>
     </footer>
 
     <script is:inline>
       (function () {
-        function syncIcons(theme) {
+        function syncTheme(theme) {
           var sun = document.querySelectorAll('[data-j-sun]');
           var moon = document.querySelectorAll('[data-j-moon]');
           sun.forEach(function (el) {
@@ -196,11 +216,18 @@ const isJournalHome =
           moon.forEach(function (el) {
             el.classList.toggle('hidden', theme === 'journal-night');
           });
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute(
+              'content',
+              theme === 'journal-night' ? '#141210' : '#F7F4EE'
+            );
+          }
         }
 
         var current =
           document.documentElement.getAttribute('data-theme') || 'journal';
-        syncIcons(current);
+        syncTheme(current);
 
         document
           .querySelectorAll('[data-journal-theme-toggle]')
@@ -209,8 +236,10 @@ const isJournalHome =
               var now = document.documentElement.getAttribute('data-theme');
               var next = now === 'journal-night' ? 'journal' : 'journal-night';
               document.documentElement.setAttribute('data-theme', next);
-              sessionStorage.setItem('journal-theme', next);
-              syncIcons(next);
+              try {
+                sessionStorage.setItem('journal-theme', next);
+              } catch (e) {}
+              syncTheme(next);
             });
           });
       })();

@@ -9,13 +9,13 @@ const englishCount = books.filter((b) => b.data.language === 'English').length;
 const malayalamCount = books.filter(
   (b) => b.data.language === 'Malayalam'
 ).length;
+const disciplineCount = new Set(books.map((b) => b.data.category)).size;
 
-// Curated preview strip of covers for the hub card
 const previewIds = [
-  'atomic-habits',
+  'mans-search-for-meaning',
   'the-vegetarian',
   'the-psychology-of-money',
-  'mans-search-for-meaning',
+  'the-daily-stoic',
   'mathilukal',
   'the-alchemist',
 ];
@@ -25,7 +25,7 @@ const previewBooks = previewIds
 
 const url = `${AppConfig.site_url}/journal/`;
 const title = `Field Notes — Personal Journal | Akhil G Krishnan`;
-const description = `Personal side of Akhil G Krishnan outside code — starting with a bookshelf of ${totalBooks} English & Malayalam books, with travel and notes to follow.`;
+const description = `Personal side of Akhil G Krishnan outside code — starting with a library of ${totalBooks} English & Malayalam books, with travel and notes to follow.`;
 
 const breadcrumbs = [
   { name: 'Home', url: `${AppConfig.site_url}/` },
@@ -34,106 +34,175 @@ const breadcrumbs = [
 ---
 
 <Journal head={{ title, description, url, breadcrumbs }}>
-  <section class="max-w-2xl">
-    <p class="font-hand text-2xl journal-accent">Outside the terminal</p>
-    <h1 class="mt-1 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-      Field Notes
-    </h1>
-    <p class="mt-4 text-lg leading-relaxed journal-muted">
-      A quiet corner of the site for life outside software engineering — the
-      books on my shelf, places I&rsquo;ve travelled, and personal notes worth
-      keeping.
-    </p>
+  <!-- Broadsheet Opening -->
+  <section class="grid gap-8 pb-12 lg:grid-cols-12 lg:items-end">
+    <div class="lg:col-span-8">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] j-accent">
+        Personal Archive &middot; Vol. I
+      </p>
+      <h1 class="mt-3 font-display text-5xl font-medium leading-[1.06] tracking-tight sm:text-6xl">
+        Books, places, and <em class="italic">unhurried</em> thoughts.
+      </h1>
+    </div>
+    <div class="lg:col-span-4 lg:border-l lg:j-rule lg:pl-6">
+      <p class="text-base leading-relaxed j-muted">
+        Away from Ruby on Rails and production terminals, this is my quiet
+        reading room — a living catalog of what sits on my shelf, the places I
+        wander, and notes worth returning to.
+      </p>
+    </div>
   </section>
 
-  <!-- Featured Bookshelf Card -->
-  <section class="mt-10">
-    <div class="journal-surface rounded-xl p-6 sm:p-8">
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-widest journal-accent-2">
-            01 &middot; Live now
-          </span>
-          <h2 class="mt-1 font-display text-2xl font-bold sm:text-3xl">
-            Bookshelf
-          </h2>
-          <p class="mt-1.5 text-sm journal-muted">
-            {totalBooks} books on my physical shelf &amp; reading list &mdash;{' '}
-            {englishCount} English and {malayalamCount} Malayalam titles across
-            personal growth, finance, philosophy, fiction, and biography.
-          </p>
-        </div>
+  <!-- Chapter I: Ex Libris Editorial Spread -->
+  <section class="border-t j-rule py-14">
+    <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-5">
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] j-subtle">
+          Chapter I &mdash; Ex Libris
+        </p>
+        <h2 class="mt-2 font-display text-4xl font-semibold leading-tight">
+          The Library
+        </h2>
+        <p class="mt-4 text-base leading-relaxed j-muted">
+          A physical shelf accumulated over years across two languages —
+          stoicism and human nature, behavioral finance, quiet Malayalam
+          literature, and fiction that lingers long after the last page.
+        </p>
 
-        <a
-          href="/journal/books/"
-          class="journal-cta inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 font-mono text-xs font-medium transition-opacity hover:opacity-90"
-        >
-          Browse all {totalBooks} books &rarr;
-        </a>
-      </div>
+        <!-- Colophon Stats -->
+        <dl class="mt-7 grid grid-cols-3 gap-4 border-y j-rule py-4">
+          <div>
+            <dt class="font-mono text-[10px] uppercase tracking-[0.14em] j-subtle">
+              Volumes
+            </dt>
+            <dd class="mt-1 font-display text-2xl font-semibold">
+              {totalBooks}
+            </dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[10px] uppercase tracking-[0.14em] j-subtle">
+              Languages
+            </dt>
+            <dd class="mt-1 font-display text-2xl font-semibold">
+              {englishCount}
+              <span class="font-mono text-xs font-normal j-subtle"> EN</span> /
+              {malayalamCount}
+              <span class="font-mono text-xs font-normal j-subtle"> ML</span>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[10px] uppercase tracking-[0.14em] j-subtle">
+              Disciplines
+            </dt>
+            <dd class="mt-1 font-display text-2xl font-semibold">
+              {disciplineCount}
+            </dd>
+          </div>
+        </dl>
 
-      <div class="mt-7 grid grid-cols-3 gap-4 sm:grid-cols-6">
-        {previewBooks.map((book) => (
+        <div class="mt-7">
           <a
             href="/journal/books/"
-            class="group block"
-            title={`${book.data.title} — ${book.data.author}`}
+            class="j-cta inline-flex items-center gap-3 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.16em]"
           >
-            <div class="journal-book-cover aspect-[2/3] w-full">
-              <img
-                src={book.data.cover}
-                alt={`${book.data.title} by ${book.data.author}`}
-                width={200}
-                height={300}
-                loading="eager"
-                decoding="async"
-                class="h-full w-full object-cover"
-              />
-            </div>
+            Enter the Library
+            <span aria-hidden="true">&rarr;</span>
           </a>
-        ))}
+        </div>
+      </div>
+
+      <!-- Tactile Bookshelf Ledge Preview -->
+      <div class="lg:col-span-7">
+        <div class="grid grid-cols-3 items-end gap-4 px-2 sm:grid-cols-6 sm:gap-3.5">
+          {previewBooks.map((book, idx) => (
+            <a
+              href="/journal/books/"
+              class="group block"
+              title={`${book.data.title} — ${book.data.author}`}
+            >
+              <div
+                class={`j-book-cover aspect-[2/3] w-full ${
+                  idx % 2 === 1 ? 'mb-0' : 'mb-1.5'
+                }`}
+              >
+                <img
+                  src={book.data.cover}
+                  alt={`${book.data.title} by ${book.data.author}`}
+                  width={200}
+                  height={300}
+                  loading="eager"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+            </a>
+          ))}
+        </div>
+        <div class="j-shelf-ledge mt-0.5"></div>
+        <p class="mt-2.5 text-right font-mono text-[10px] uppercase tracking-[0.16em] j-subtle">
+          Selected volumes from the physical shelf
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- Upcoming Sections -->
-  <section class="mt-10">
-    <h2 class="font-mono text-xs uppercase tracking-widest journal-muted">
-      More chapters coming soon
-    </h2>
-    <div class="mt-4 grid gap-4 sm:grid-cols-3">
-      <div class="journal-surface rounded-xl p-5 opacity-85">
-        <div class="flex items-center justify-between font-mono text-xs journal-muted">
-          <span>02</span>
-          <span>coming soon</span>
-        </div>
-        <h3 class="mt-2 font-display text-lg font-semibold">Travel &amp; Map</h3>
-        <p class="mt-1 text-sm journal-muted">
-          Backpacking logs, routes, and stamped country notes.
-        </p>
-      </div>
-
-      <div class="journal-surface rounded-xl p-5 opacity-85">
-        <div class="flex items-center justify-between font-mono text-xs journal-muted">
-          <span>03</span>
-          <span>coming soon</span>
-        </div>
-        <h3 class="mt-2 font-display text-lg font-semibold">Films</h3>
-        <p class="mt-1 text-sm journal-muted">
-          Memorable movies and short thoughts after the credits roll.
-        </p>
-      </div>
-
-      <div class="journal-surface rounded-xl p-5 opacity-85">
-        <div class="flex items-center justify-between font-mono text-xs journal-muted">
-          <span>04</span>
-          <span>coming soon</span>
-        </div>
-        <h3 class="mt-2 font-display text-lg font-semibold">Notes &amp; Photos</h3>
-        <p class="mt-1 text-sm journal-muted">
-          Personal essays and photo sets from the road.
-        </p>
-      </div>
+  <!-- Editorial Table of Contents for Future Chapters -->
+  <section class="border-t j-rule pt-12">
+    <div class="flex items-baseline justify-between">
+      <h2 class="font-mono text-[11px] uppercase tracking-[0.18em] j-subtle">
+        Forthcoming Chapters
+      </h2>
+      <span class="font-display text-sm italic j-subtle">
+        In preparation
+      </span>
     </div>
+
+    <ol class="mt-6 space-y-5">
+      <li class="flex items-baseline">
+        <span class="w-10 font-mono text-xs j-accent">II.</span>
+        <div>
+          <span class="font-display text-2xl font-medium">
+            Atlas &amp; Travel
+          </span>
+          <span class="ml-3 hidden text-sm italic j-muted sm:inline">
+            Backpacking routes, stamped countries, and field dispatches
+          </span>
+        </div>
+        <span class="j-leader" aria-hidden="true"></span>
+        <span class="font-mono text-[10px] uppercase tracking-[0.14em] j-subtle">
+          Forthcoming
+        </span>
+      </li>
+
+      <li class="flex items-baseline">
+        <span class="w-10 font-mono text-xs j-accent">III.</span>
+        <div>
+          <span class="font-display text-2xl font-medium">Cinema</span>
+          <span class="ml-3 hidden text-sm italic j-muted sm:inline">
+            Films worth watching twice and notes after the credits
+          </span>
+        </div>
+        <span class="j-leader" aria-hidden="true"></span>
+        <span class="font-mono text-[10px] uppercase tracking-[0.14em] j-subtle">
+          Forthcoming
+        </span>
+      </li>
+
+      <li class="flex items-baseline">
+        <span class="w-10 font-mono text-xs j-accent">IV.</span>
+        <div>
+          <span class="font-display text-2xl font-medium">
+            Marginalia &amp; Photographs
+          </span>
+          <span class="ml-3 hidden text-sm italic j-muted sm:inline">
+            Short essays, fragments, and visual studies
+          </span>
+        </div>
+        <span class="j-leader" aria-hidden="true"></span>
+        <span class="font-mono text-[10px] uppercase tracking-[0.14em] j-subtle">
+          Forthcoming
+        </span>
+      </li>
+    </ol>
   </section>
 </Journal>
