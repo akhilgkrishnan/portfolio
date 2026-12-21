@@ -196,7 +196,8 @@
     "title": "The Mountain of the Moon",
     "author": "Bibhutibhushan Bandopadhyay",
     "language": "English",
-    "category": "Fiction"
+    "category": "Fiction",
+    "cover": "/assets/images/books/the-mountain-of-the-moon.jpg"
   },
   {
     "id": "the-power-of-your-subconscious-mind",
@@ -220,7 +221,8 @@
     "titleEn": "Vazhithirivukal (Turning Points)",
     "author": "A. P. J. Abdul Kalam",
     "language": "Malayalam",
-    "category": "Biography"
+    "category": "Biography",
+    "cover": "/assets/images/books/vazhithirivukal.jpg"
   },
   {
     "id": "jeevithavijayathinu",
