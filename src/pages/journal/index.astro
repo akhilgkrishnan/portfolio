@@ -24,8 +24,8 @@ const previewBooks = previewIds
   .filter((b): b is NonNullable<typeof b> => Boolean(b && b.data.cover));
 
 const url = `${AppConfig.site_url}/journal/`;
-const title = `Field Notes — Personal Journal | Akhil G Krishnan (Akhil Krishnan)`;
-const description = `Personal side of Akhil G Krishnan (Akhil Krishnan) outside code — starting with a bookshelf of ${totalBooks} English & Malayalam books, with travel and notes to follow.`;
+const title = `Field Notes — Personal Journal | Akhil G Krishnan`;
+const description = `Personal side of Akhil G Krishnan outside code — starting with a bookshelf of ${totalBooks} English & Malayalam books, with travel and notes to follow.`;
 
 const breadcrumbs = [
   { name: 'Home', url: `${AppConfig.site_url}/` },
