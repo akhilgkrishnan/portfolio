@@ -120,7 +120,7 @@ export const personEntity = {
     'https://contributors.rubyonrails.org/contributors/akhil-g-krishnan/commits',
     'https://blog.saeloun.com/author/akhil-g-krishnan',
     'https://linkedin.com/in/akhilgkrishnan',
-    'https://twitter.com/mrakhilg',
+    'https://x.com/mrakhilg',
     'https://stackoverflow.com/users/10321356/akhil-g-krishnan',
     'https://scholar.google.com/citations?user=RHT03hwAAAAJ&hl=en',
     'https://akhilgkrishnan.github.io',

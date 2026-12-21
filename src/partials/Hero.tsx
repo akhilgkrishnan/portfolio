@@ -111,15 +111,15 @@ const Hero = () => (
               </div>
               <div className="flex flex-wrap gap-3">
                 <a
-                  href="https://twitter.com/mrakhilg"
+                  href="https://x.com/mrakhilg"
                   className="terminal-link text-sm"
                   target="_blank"
                   rel="me noopener noreferrer"
                 >
                   <HeroSocial
-                    src="/assets/images/social/twitter-icon.png"
-                    alt="Follow Akhil G Krishnan on Twitter"
-                    name="twitter"
+                    src="/assets/images/social/x-icon.svg"
+                    alt="Follow Akhil G Krishnan on X"
+                    name="x"
                   />
                 </a>
                 <a
