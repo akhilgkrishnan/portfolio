@@ -1,0 +1,219 @@
+---
+import '@styles/tailwind.css';
+import '@styles/journal.css';
+
+import { AppConfig } from '@utils/AppConfig';
+import {
+  generatePageJsonLd,
+  type BreadcrumbItem,
+  type SchemaItemEntry,
+} from '@utils/schemaMarkup';
+
+export interface Props {
+  head: {
+    title: string;
+    description: string;
+    ogImage?: string;
+    url?: string;
+    collectionPage?: boolean;
+    noindex?: boolean;
+    breadcrumbs?: BreadcrumbItem[];
+    itemList?: {
+      name: string;
+      items: SchemaItemEntry[];
+    };
+  };
+}
+
+const {
+  head: {
+    title,
+    description,
+    ogImage,
+    url,
+    collectionPage,
+    noindex,
+    breadcrumbs,
+    itemList,
+  },
+} = Astro.props as Props;
+
+const currentPath = Astro.url.pathname;
+const socialImage = ogImage || AppConfig.ogImage;
+const pageUrl = url || `${AppConfig.site_url}${currentPath}`;
+const pageType = collectionPage ? 'CollectionPage' : 'WebPage';
+
+const jsonLd = generatePageJsonLd({
+  url: pageUrl,
+  title,
+  description,
+  pageType,
+  breadcrumbs,
+  itemList,
+});
+
+const isBooks = currentPath.startsWith('/journal/books');
+const isJournalHome =
+  currentPath === '/journal' || currentPath === '/journal/';
+---
+
+<html lang="en" data-theme="journal">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="en_IN" />
+    <meta property="og:site_name" content={`Field Notes — ${AppConfig.site_name}`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content={title} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={AppConfig.twitter_handle} />
+    <meta name="twitter:url" content={pageUrl} />
+    <meta name="twitter:creator" content={AppConfig.twitter_handle} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={title} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={AppConfig.author} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {!noindex && <link rel="canonical" href={pageUrl} />}
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/assets/images/favicon.png" />
+    <meta name="theme-color" content="#F5EFE3" />
+
+    <!-- Journal Typography (loaded only on /journal/ pages) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+    />
+
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(jsonLd)}
+    />
+
+    <!-- Independent Journal theme initialization (does not affect terminal dev site) -->
+    <script is:inline>
+      (function () {
+        var saved = sessionStorage.getItem('journal-theme') || 'journal';
+        document.documentElement.setAttribute('data-theme', saved);
+      })();
+    </script>
+  </head>
+
+  <body class="min-h-screen antialiased">
+    <header class="border-b journal-border">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-5">
+        <div class="flex items-center gap-4">
+          <a
+            href="/"
+            class="font-mono text-xs journal-muted transition-colors hover:text-[var(--j-accent)]"
+          >
+            &larr; developer site
+          </a>
+          <span class="journal-muted opacity-40" aria-hidden="true">/</span>
+          <a
+            href="/journal/"
+            class="font-display text-xl font-bold tracking-tight transition-colors hover:text-[var(--j-accent)]"
+          >
+            Field Notes
+          </a>
+        </div>
+
+        <nav aria-label="Journal navigation" class="flex items-center gap-5">
+          <a
+            href="/journal/"
+            class={`text-sm transition-colors hover:text-[var(--j-accent)] ${
+              isJournalHome ? 'font-semibold text-[var(--j-accent)]' : 'journal-muted'
+            }`}
+          >
+            Overview
+          </a>
+          <a
+            href="/journal/books/"
+            class={`text-sm transition-colors hover:text-[var(--j-accent)] ${
+              isBooks ? 'font-semibold text-[var(--j-accent)]' : 'journal-muted'
+            }`}
+          >
+            Books
+          </a>
+          <button
+            type="button"
+            data-journal-theme-toggle
+            aria-label="Toggle journal light or dark theme"
+            class="inline-flex items-center gap-1.5 rounded-full border journal-border px-3 py-1 font-mono text-xs journal-muted transition-colors hover:border-[var(--j-accent)] hover:text-[var(--j-ink)]"
+          >
+            <span data-j-sun class="hidden">☀ Day</span>
+            <span data-j-moon>☾ Night</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="mx-auto max-w-5xl px-5 py-10 sm:py-14">
+      <slot />
+    </main>
+
+    <footer class="mt-16 border-t journal-border">
+      <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-5 py-8 text-sm journal-muted sm:flex-row">
+        <p>
+          <span class="font-display font-semibold text-[var(--j-ink)]">Field Notes</span>
+          <span class="mx-2 opacity-40">&middot;</span>
+          Personal shelf &amp; notes by {AppConfig.author}
+        </p>
+        <a
+          href="/"
+          class="font-mono text-xs transition-colors hover:text-[var(--j-accent)]"
+        >
+          &larr; back to akhilgkrishnan.me
+        </a>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        function syncIcons(theme) {
+          var sun = document.querySelectorAll('[data-j-sun]');
+          var moon = document.querySelectorAll('[data-j-moon]');
+          sun.forEach(function (el) {
+            el.classList.toggle('hidden', theme !== 'journal-night');
+          });
+          moon.forEach(function (el) {
+            el.classList.toggle('hidden', theme === 'journal-night');
+          });
+        }
+
+        var current =
+          document.documentElement.getAttribute('data-theme') || 'journal';
+        syncIcons(current);
+
+        document
+          .querySelectorAll('[data-journal-theme-toggle]')
+          .forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var now = document.documentElement.getAttribute('data-theme');
+              var next = now === 'journal-night' ? 'journal' : 'journal-night';
+              document.documentElement.setAttribute('data-theme', next);
+              sessionStorage.setItem('journal-theme', next);
+              syncIcons(next);
+            });
+          });
+      })();
+    </script>
+  </body>
+</html>

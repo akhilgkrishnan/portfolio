@@ -43,6 +43,7 @@ const { path } = Astro.props;
         <li><NavMenuItem href="/blogs/" currentPath={path}>Blogs</NavMenuItem></li>
         <li><NavMenuItem href="/projects/" currentPath={path}>Projects</NavMenuItem></li>
         <li><NavMenuItem href="/cv/" currentPath={path}>Resume</NavMenuItem></li>
+        <li><NavMenuItem href="/journal/" currentPath={path}>Journal</NavMenuItem></li>
         <li><NavMenuItem href="mailto:hello@akhilgkrishnan.me" currentPath={path}>Contact</NavMenuItem></li>
         <li>
           <DarkModeToggleButton />
@@ -138,6 +139,21 @@ const { path } = Astro.props;
             <div>
               <div class="text-lg text-terminal-green">/resume</div>
               <div class="text-sm text-terminal-gray-500">Experience & skills</div>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a
+            href="/journal/"
+            class="menu-item group flex items-center gap-4 rounded-lg border border-transparent p-4 font-mono transition-all duration-200 hover:border-terminal-green hover:bg-terminal-green/5"
+            style="opacity: 0; transform: translateX(-20px);"
+          >
+            <span class="flex size-12 items-center justify-center rounded-lg border border-terminal-gray-700 bg-base-200 text-2xl transition-colors group-hover:border-terminal-green group-hover:text-terminal-green">
+              fn
+            </span>
+            <div>
+              <div class="text-lg text-terminal-green">/journal</div>
+              <div class="text-sm text-terminal-gray-500">Field Notes &amp; personal bookshelf</div>
             </div>
           </a>
         </li>

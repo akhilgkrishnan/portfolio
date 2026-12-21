@@ -1,0 +1,125 @@
+/* Scoped Field Notes journal styles — isolated to data-theme="journal" and "journal-night" */
+
+[data-theme='journal'] {
+  --j-paper: #f5efe3;
+  --j-card: #fbf8f1;
+  --j-border: #dfd4be;
+  --j-ink: #2b2118;
+  --j-muted: #6b5b4b;
+  --j-accent: #b5482b;
+  --j-accent-soft: rgba(181, 72, 43, 0.1);
+  --j-accent-2: #2f5d62;
+  --j-accent-2-soft: rgba(47, 93, 98, 0.1);
+  --j-shadow: 0 10px 24px -12px rgba(43, 33, 24, 0.22);
+  --j-book-shadow: 0 12px 24px -10px rgba(43, 33, 24, 0.35),
+    0 2px 6px rgba(43, 33, 24, 0.12);
+}
+
+[data-theme='journal-night'] {
+  --j-paper: #1e1b16;
+  --j-card: #2a251e;
+  --j-border: #3d352b;
+  --j-ink: #ede4d3;
+  --j-muted: #a8998a;
+  --j-accent: #e07a5f;
+  --j-accent-soft: rgba(224, 122, 95, 0.14);
+  --j-accent-2: #7fb3b5;
+  --j-accent-2-soft: rgba(127, 179, 181, 0.14);
+  --j-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.55);
+  --j-book-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.65),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='journal'] body,
+[data-theme='journal-night'] body {
+  background-color: var(--j-paper);
+  color: var(--j-ink);
+  font-family: 'Source Serif 4', Georgia, 'Noto Serif Malayalam', serif;
+  background-image: radial-gradient(
+      rgba(107, 91, 75, 0.06) 1px,
+      transparent 0
+    ),
+    radial-gradient(rgba(107, 91, 75, 0.04) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.journal-surface {
+  background-color: var(--j-card);
+  border: 1px solid var(--j-border);
+  box-shadow: var(--j-shadow);
+}
+
+.journal-muted {
+  color: var(--j-muted);
+}
+
+.journal-accent {
+  color: var(--j-accent);
+}
+
+.journal-accent-2 {
+  color: var(--j-accent-2);
+}
+
+.journal-border {
+  border-color: var(--j-border);
+}
+
+.journal-pill {
+  border: 1px solid var(--j-border);
+  background-color: var(--j-card);
+  color: var(--j-muted);
+  transition: all 150ms ease;
+}
+
+.journal-pill:hover {
+  border-color: var(--j-accent);
+  color: var(--j-ink);
+}
+
+.journal-pill[aria-pressed='true'] {
+  background-color: var(--j-accent);
+  border-color: var(--j-accent);
+  color: #fbf8f1;
+}
+
+[data-theme='journal-night'] .journal-pill[aria-pressed='true'] {
+  color: #1e1b16;
+}
+
+.journal-book-cover {
+  box-shadow: var(--j-book-shadow);
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px 6px 6px 3px;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.journal-book-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.16) 0%,
+    rgba(255, 255, 255, 0.18) 4%,
+    rgba(0, 0, 0, 0.04) 7%,
+    transparent 14%
+  );
+  pointer-events: none;
+}
+
+.group:hover .journal-book-cover {
+  transform: translateY(-4px);
+}
+
+[data-theme='journal'] ::selection {
+  background-color: var(--j-accent);
+  color: #fbf8f1;
+}
+
+[data-theme='journal-night'] ::selection {
+  background-color: var(--j-accent);
+  color: #1e1b16;
+}
