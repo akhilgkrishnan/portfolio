@@ -14,11 +14,13 @@ export interface BreadcrumbItem {
 
 export interface SchemaItemEntry {
   name: string;
-  description: string;
-  url: string;
-  type?: 'SoftwareSourceCode' | 'CreativeWork' | 'BlogPosting';
+  description?: string;
+  url?: string;
+  type?: 'SoftwareSourceCode' | 'CreativeWork' | 'BlogPosting' | 'Book';
   datePublished?: string;
   programmingLanguages?: string[];
+  bookAuthor?: string;
+  inLanguage?: string;
 }
 
 export interface FaqItem {
@@ -380,10 +382,26 @@ export function generatePageJsonLd(options: PageJsonLdOptions) {
         const listItem: Record<string, unknown> = {
           '@type': entry.type || 'CreativeWork',
           name: entry.name,
-          description: entry.description,
-          url: entry.url,
-          author: { '@id': PERSON_ID },
         };
+        if (entry.type === 'Book') {
+          if (entry.bookAuthor) {
+            listItem.author = {
+              '@type': 'Person',
+              name: entry.bookAuthor,
+            };
+          }
+          if (entry.inLanguage) {
+            listItem.inLanguage = entry.inLanguage;
+          }
+        } else {
+          listItem.author = { '@id': PERSON_ID };
+        }
+        if (entry.description) {
+          listItem.description = entry.description;
+        }
+        if (entry.url) {
+          listItem.url = entry.url;
+        }
         if (entry.datePublished) {
           listItem.datePublished = entry.datePublished;
         }

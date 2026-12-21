@@ -35,5 +35,25 @@ export const projectSchema = z.object({
   runningOrder: z.number(),
 });
 
+export const bookSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  titleEn: z.string().optional(),
+  author: z.string(),
+  language: z.enum(['English', 'Malayalam']),
+  category: z.enum([
+    'Personal Growth',
+    'Finance',
+    'Fiction',
+    'Philosophy',
+    'Biography',
+  ]),
+  cover: z.string().optional(),
+  status: z.enum(['read', 'reading', 'shelf']).optional(),
+  rating: z.number().min(1).max(5).optional(),
+  note: z.string().optional(),
+});
+
 export type BlogFrontMatter = z.infer<typeof postSchema>;
 export type ProjectFrontMatter = z.infer<typeof projectSchema>;
+export type BookItem = z.infer<typeof bookSchema>;

@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 
-import { postSchema, projectSchema } from './content/_schemas';
+import { bookSchema, postSchema, projectSchema } from './content/_schemas';
 
 const post = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/post' }),
@@ -13,4 +13,9 @@ const project = defineCollection({
   schema: projectSchema,
 });
 
-export const collections = { post, project };
+const books = defineCollection({
+  loader: file('src/content/books.json'),
+  schema: bookSchema,
+});
+
+export const collections = { post, project, books };

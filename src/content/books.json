@@ -1,0 +1,223 @@
+[
+  {
+    "id": "atomic-habits",
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "language": "English",
+    "category": "Personal Growth"
+  },
+  {
+    "id": "the-art-of-spending-money",
+    "title": "The Art of Spending Money",
+    "author": "Morgan Housel",
+    "language": "English",
+    "category": "Finance"
+  },
+  {
+    "id": "mans-search-for-meaning",
+    "title": "Man's Search for Meaning",
+    "author": "Viktor E. Frankl",
+    "language": "English",
+    "category": "Philosophy"
+  },
+  {
+    "id": "make-your-bed",
+    "title": "Make Your Bed",
+    "author": "William H. McRaven",
+    "language": "English",
+    "category": "Personal Growth"
+  },
+  {
+    "id": "lifes-amazing-secrets",
+    "title": "Life's Amazing Secrets",
+    "author": "Gaur Gopal Das",
+    "language": "English",
+    "category": "Philosophy"
+  },
+  {
+    "id": "ikigai",
+    "title": "Ikigai",
+    "author": "Héctor García & Francesc Miralles",
+    "language": "English",
+    "category": "Philosophy"
+  },
+  {
+    "id": "the-psychology-of-money",
+    "title": "The Psychology of Money",
+    "author": "Morgan Housel",
+    "language": "English",
+    "category": "Finance"
+  },
+  {
+    "id": "eat-that-frog",
+    "title": "Eat That Frog!",
+    "author": "Brian Tracy",
+    "language": "English",
+    "category": "Personal Growth"
+  },
+  {
+    "id": "think-straight",
+    "title": "Think Straight",
+    "author": "Darius Foroux",
+    "language": "English",
+    "category": "Personal Growth"
+  },
+  {
+    "id": "the-secret",
+    "title": "The Secret",
+    "author": "Rhonda Byrne",
+    "language": "English",
+    "category": "Personal Growth"
+  },
+  {
+    "id": "the-alchemist",
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "language": "English",
+    "category": "Fiction"
+  },
+  {
+    "id": "you-squared",
+    "title": "you²",
+    "author": "Price Pritchett",
+    "language": "English",
+    "category": "Personal Growth"
+  },
+  {
+    "id": "the-art-of-dealing-with-people",
+    "title": "The Art of Dealing With People",
+    "author": "Les Giblin",
+    "language": "English",
+    "category": "Personal Growth"
+  },
+  {
+    "id": "dont-believe-everything-you-think",
+    "title": "Don't Believe Everything You Think",
+    "author": "Joseph Nguyen",
+    "language": "English",
+    "category": "Philosophy"
+  },
+  {
+    "id": "the-richest-man-in-babylon",
+    "title": "The Richest Man in Babylon",
+    "author": "George S. Clason",
+    "language": "English",
+    "category": "Finance"
+  },
+  {
+    "id": "think-and-grow-rich",
+    "title": "Think and Grow Rich",
+    "author": "Napoleon Hill",
+    "language": "English",
+    "category": "Finance"
+  },
+  {
+    "id": "dopamine-detox",
+    "title": "Dopamine Detox",
+    "author": "Thibaut Meurisse",
+    "language": "English",
+    "category": "Personal Growth"
+  },
+  {
+    "id": "attitude-is-everything",
+    "title": "Attitude is Everything",
+    "author": "Jeff Keller",
+    "language": "English",
+    "category": "Personal Growth"
+  },
+  {
+    "id": "can-love-happen-twice",
+    "title": "Can Love Happen Twice?",
+    "author": "Ravinder Singh",
+    "language": "English",
+    "category": "Fiction"
+  },
+  {
+    "id": "i-too-had-a-love-story",
+    "title": "I Too Had a Love Story",
+    "author": "Ravinder Singh",
+    "language": "English",
+    "category": "Fiction"
+  },
+  {
+    "id": "everything-is-fcked",
+    "title": "Everything Is F*cked: A Book About Hope",
+    "author": "Mark Manson",
+    "language": "English",
+    "category": "Philosophy"
+  },
+  {
+    "id": "ignited-minds",
+    "title": "Ignited Minds",
+    "author": "A. P. J. Abdul Kalam",
+    "language": "English",
+    "category": "Biography"
+  },
+  {
+    "id": "the-daily-stoic",
+    "title": "The Daily Stoic",
+    "author": "Ryan Holiday & Stephen Hanselman",
+    "language": "English",
+    "category": "Philosophy"
+  },
+  {
+    "id": "one-indian-girl",
+    "title": "One Indian Girl",
+    "author": "Chetan Bhagat",
+    "language": "English",
+    "category": "Fiction"
+  },
+  {
+    "id": "the-mountain-of-the-moon",
+    "title": "The Mountain of the Moon",
+    "author": "Bibhutibhushan Bandopadhyay",
+    "language": "English",
+    "category": "Fiction"
+  },
+  {
+    "id": "the-power-of-your-subconscious-mind",
+    "title": "The Power of Your Subconscious Mind",
+    "author": "Joseph Murphy",
+    "language": "English",
+    "category": "Personal Growth"
+  },
+  {
+    "id": "the-vegetarian",
+    "title": "The Vegetarian",
+    "author": "Han Kang",
+    "language": "English",
+    "category": "Fiction"
+  },
+  {
+    "id": "vazhithirivukal",
+    "title": "വഴിത്തിരിവുകൾ",
+    "titleEn": "Vazhithirivukal (Turning Points)",
+    "author": "A. P. J. Abdul Kalam",
+    "language": "Malayalam",
+    "category": "Biography"
+  },
+  {
+    "id": "jeevithavijayathinu",
+    "title": "ജീവിതവിജയത്തിന്",
+    "titleEn": "Jeevithavijayathinu",
+    "author": "V. R. Hariharan Nair",
+    "language": "Malayalam",
+    "category": "Personal Growth"
+  },
+  {
+    "id": "mathilukal",
+    "title": "മതിലുകൾ",
+    "titleEn": "Mathilukal",
+    "author": "Vaikom Muhammad Basheer",
+    "language": "Malayalam",
+    "category": "Fiction"
+  },
+  {
+    "id": "aagrahikkunnathu-nedaan",
+    "title": "ആഗ്രഹിക്കുന്നത് നേടാൻ",
+    "titleEn": "Aagrahikkunnathu Nedaan",
+    "author": "Prof. P. A. Varghese",
+    "language": "Malayalam",
+    "category": "Personal Growth"
+  }
+]
