@@ -7,16 +7,23 @@ const Hero = () => (
     <div className="flex flex-col items-center gap-8 md:flex-row md:items-start">
       {/* Avatar */}
       <div className="shrink-0">
-        <div className="terminal-window avatar-3d-frame p-2">
-          <img
-            className="size-64 rounded-md object-cover transition-transform duration-300 hover:scale-[1.03] md:size-80"
-            src="/assets/images/avatar.webp"
-            alt="Akhil G Krishnan - Ruby on Rails Developer from India"
-            width={320}
-            height={320}
-            loading="eager"
-            fetchPriority="high"
-          />
+        <div className="hero-3d-scene" data-hero-3d>
+          <div className="hero-3d-aura" aria-hidden="true" />
+          <div className="terminal-window hero-3d-card p-2">
+            <div className="relative overflow-hidden rounded-md">
+              <img
+                className="hero-3d-img size-64 rounded-md object-cover md:size-80"
+                src="/assets/images/avatar.webp"
+                alt="Akhil G Krishnan - Ruby on Rails Developer from India"
+                width={320}
+                height={320}
+                loading="eager"
+                fetchPriority="high"
+              />
+              <div className="hero-3d-glare" aria-hidden="true" />
+              <div className="hero-3d-sheen" aria-hidden="true" />
+            </div>
+          </div>
         </div>
       </div>
 

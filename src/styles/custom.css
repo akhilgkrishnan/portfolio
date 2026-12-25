@@ -200,6 +200,46 @@ code {
   }
 }
 
+@keyframes hero-3d-idle {
+  0%, 100% {
+    transform: translateY(0px) rotateX(2deg) rotateY(-3.5deg);
+  }
+  25% {
+    transform: translateY(-6px) rotateX(-1.5deg) rotateY(2deg);
+  }
+  50% {
+    transform: translateY(-9px) rotateX(-2.5deg) rotateY(3.5deg);
+  }
+  75% {
+    transform: translateY(-4px) rotateX(1.5deg) rotateY(-1.5deg);
+  }
+}
+
+@keyframes hero-aura-pulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes hero-sheen-sweep {
+  0%, 72%, 100% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  78% {
+    opacity: 0.45;
+  }
+  92% {
+    transform: translateX(160%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
 @keyframes zero-g-float {
   0%, 100% {
     transform: translateY(0px) rotate(-2.5deg);
@@ -257,14 +297,90 @@ code {
   }
 }
 
-.avatar-3d-frame {
-  animation: avatar-float 6s ease-in-out infinite;
-  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+.hero-3d-scene {
+  position: relative;
+  perspective: 900px;
 }
 
-.avatar-3d-frame:hover {
-  border-color: rgba(16, 185, 129, 0.7);
-  box-shadow: 0 12px 30px -8px rgba(16, 185, 129, 0.35);
+.hero-3d-aura {
+  position: absolute;
+  inset: -10px;
+  border-radius: 1rem;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(16, 185, 129, 0.32),
+    rgba(0, 255, 0, 0.12) 45%,
+    transparent 72%
+  );
+  filter: blur(18px);
+  animation: hero-aura-pulse 4.8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-3d-card {
+  position: relative;
+  z-index: 1;
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: hero-3d-idle 7s ease-in-out infinite;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.hero-3d-card[data-tilting="true"] {
+  animation: none;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))
+    translateY(-6px) scale(1.02);
+  border-color: rgba(16, 185, 129, 0.75);
+  box-shadow: 0 22px 45px -12px rgba(16, 185, 129, 0.42);
+}
+
+.hero-3d-img {
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-3d-card[data-tilting="true"] .hero-3d-img {
+  transform: scale(1.04);
+}
+
+.hero-3d-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.375rem;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(16, 185, 129, 0.28) 0%,
+    rgba(255, 255, 255, 0.12) 28%,
+    transparent 65%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 0.25s ease;
+}
+
+.hero-3d-card[data-tilting="true"] .hero-3d-glare {
+  opacity: 1;
+}
+
+.hero-3d-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(16, 185, 129, 0.22) 48%,
+    rgba(255, 255, 255, 0.16) 52%,
+    transparent 70%
+  );
+  animation: hero-sheen-sweep 6.5s ease-in-out infinite;
+}
+
+[data-theme="terminal-light"] .hero-3d-aura {
+  opacity: 0.25;
 }
 
 .avatar-3d-badge {
@@ -366,7 +482,9 @@ code {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .avatar-3d-frame,
+  .hero-3d-aura,
+  .hero-3d-card,
+  .hero-3d-sheen,
   .avatar-3d-badge,
   .not-found-orbit-outer,
   .not-found-orbit-inner,
