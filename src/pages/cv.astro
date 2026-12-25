@@ -53,30 +53,20 @@ const breadcrumbs = [
           </div>
           <span class="terminal-title">cat ./profile.txt</span>
         </div>
-        <div class="flex flex-col items-start gap-4 p-4 text-terminal-gray-400 sm:flex-row sm:items-center">
-          <img
-            src="/profile-pic.png"
-            alt="Akhil G Krishnan — Senior Software Developer & Ruby on Rails Core Contributor"
-            width={112}
-            height={112}
-            loading="eager"
-            class="size-28 shrink-0 rounded border border-terminal-gray-700 object-cover"
-          />
-          <div>
-            <span class="text-terminal-gray-600">// </span>
-            I'm <strong class="text-terminal-emerald">Akhil G Krishnan</strong>, a <strong class="text-terminal-emerald">Ruby on Rails developer and contributor from India</strong>, currently working as a Senior Software Developer at <strong class="text-terminal-emerald">Saeloun Inc</strong>, with over
-            7+ years of experience in web development. I specialize in
-            <strong class="text-terminal-emerald">Ruby on Rails</strong> and <strong class="text-terminal-emerald">ReactJS</strong>. Over the
-            course of my career, I've led multiple teams to build applications from
-            scratch. As an active open source contributor, I have contributed to
-            <strong class="text-terminal-emerald">Ruby on Rails Core</strong>,
-            <strong class="text-terminal-emerald">Webpack</strong>,
-            <strong class="text-terminal-emerald">Miru</strong>,
-            <strong class="text-terminal-emerald">Github Rails Codespace</strong>,
-            <strong class="text-terminal-emerald">Rubocop</strong>,
-            <strong class="text-terminal-emerald">Chatwoot</strong>, and
-            <strong class="text-terminal-emerald">Tooljet</strong>. Currently, I'm a member of the <a href="https://rubyonrails.org/community" target="_blank" rel="noopener noreferrer" class="terminal-link">Rails Issues Triage Team</a>, helping maintain and improve the Ruby on Rails framework.
-          </div>
+        <div class="p-4 text-terminal-gray-400">
+          <span class="text-terminal-gray-600">// </span>
+          I'm <strong class="text-terminal-emerald">Akhil G Krishnan</strong>, a <strong class="text-terminal-emerald">Ruby on Rails developer and contributor from India</strong>, currently working as a Senior Software Developer at <strong class="text-terminal-emerald">Saeloun Inc</strong>, with over
+          7+ years of experience in full-stack web and backend development. I specialize in
+          <strong class="text-terminal-emerald">Ruby on Rails</strong>, <strong class="text-terminal-emerald">ReactJS</strong>, <strong class="text-terminal-emerald">TypeScript</strong>, and <strong class="text-terminal-emerald">Rust</strong>. Over the
+          course of my career, I've led multiple teams to build and scale production applications from
+          scratch—ranging from government infrastructure and SaaS platforms to local-first IoT and AI/MCP systems. As an active open source contributor, I have contributed to
+          <strong class="text-terminal-emerald">Ruby on Rails Core</strong>,
+          <strong class="text-terminal-emerald">Webpack</strong>,
+          <strong class="text-terminal-emerald">Miru</strong>,
+          <strong class="text-terminal-emerald">GitHub Rails Codespace</strong>,
+          <strong class="text-terminal-emerald">RuboCop</strong>,
+          <strong class="text-terminal-emerald">Chatwoot</strong>, and
+          <strong class="text-terminal-emerald">ToolJet</strong>. Currently, I'm a member of the <a href="https://rubyonrails.org/community" target="_blank" rel="noopener noreferrer" class="terminal-link">Rails Issues Triage Team</a>, helping maintain and improve the Ruby on Rails framework.
         </div>
       </div>
     </div>
@@ -120,16 +110,21 @@ const breadcrumbs = [
           title="Senior Software Developer"
           subtitle="From September 2021 to Present at Saeloun, Remote"
         >
-          Experienced consultant with expertise in Rails and React, showcasing a
-          proven track record of leading successful projects. Highly skilled in
-          designing robust architectures, developing and maintaining web
-          applications, and adept at team management. Demonstrated proficiency in
-          implementing new features, resolving bugs, and overseeing deployment
-          processes for various clients and internal projects, including Miru,
+          Senior full-stack consultant specializing in Ruby on Rails and React,
+          with a proven track record of leading teams, designing scalable
+          architectures, and delivering production systems across US and global
+          clients. Currently working with <strong class="text-terminal-emerald">HaulHub Technologies</strong>—building
+          and maintaining government and construction infrastructure platforms
+          (DOT e-ticketing, As-Built reporting, material sampling plans,
+          geospatial/PostGIS workflows, AI assistant &amp; document integrations,
+          and Rails 8 upgrades) across distributed Rails APIs and React
+          frontends. Previously led feature delivery, bug resolution, and
+          deployments for clients and internal products including Miru,
           ActivateCare, Wanderwhale, GoMethodology, and InfluenceKit.
           <p class="mt-2 text-terminal-emerald">
-            Technology Used: Rails, React, NextJS, PostgreSQL, NodeJS, TypeScript,
-            Redis, Tailwind, Bootstrap, Kubernetes, Docker, ElasticSearch, AWS
+            Technology Used: Ruby on Rails (Rails 8), React, TypeScript, NextJS,
+            PostgreSQL, PostGIS, Redis, Sidekiq, Elasticsearch, NodeJS,
+            Tailwind, Kubernetes, Docker, AWS, Datadog
           </p>
         </TimeLine>
         <TimeLine
@@ -159,6 +154,53 @@ const breadcrumbs = [
             AWS, ApacheKafka, Heroku, GoLang
           </p>
         </TimeLine>
+      </div>
+    </div>
+
+    <!-- Selected Projects Section -->
+    <div class="mb-8">
+      <div class="flex items-baseline justify-between mb-4">
+        <h2 class="text-2xl font-bold font-mono">
+          <span class="text-terminal-gray-500">## </span>
+          <span class="text-terminal-green">Selected Projects</span>
+        </h2>
+        <a href="/projects/" class="font-mono text-sm terminal-link">
+          $ ls ./projects/
+        </a>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="terminal-dot terminal-dot-red"></span>
+            <span class="terminal-dot terminal-dot-yellow"></span>
+            <span class="terminal-dot terminal-dot-green"></span>
+          </div>
+          <span class="terminal-title">projects.log</span>
+        </div>
+        <ul class="p-4 space-y-3 font-mono text-sm">
+          <li class="text-terminal-gray-400">
+            <span class="text-terminal-green">[2026]</span>{' '}
+            <a
+              href="/blogs/building-nihara-unified-rust-home-automation-hub/"
+              class="terminal-link font-semibold"
+            >Nihara (Home Automation Hub)</a> — Local-first smart home hub built in
+            <strong class="text-terminal-emerald">Rust (Axum, Tokio, SQLite)</strong> unifying multi-brand IoT devices (UDP, MQTT, RTSP/go2rtc), WebAuthn Passkeys, a built-in AI assistant, a native <strong class="text-terminal-emerald">MCP server</strong>, and a standalone Android TV app.
+          </li>
+          <li class="text-terminal-gray-400">
+            <span class="text-terminal-green">[2024–Present]</span>{' '}
+            <strong class="text-terminal-emerald">HaulHub Technologies</strong> — Enterprise public-infrastructure and DOT e-ticketing platform built with <strong class="text-terminal-emerald">Rails 8, React, TypeScript, PostgreSQL/PostGIS, Redis, Sidekiq, Elasticsearch, and Kubernetes</strong>.
+          </li>
+          <li class="text-terminal-gray-400">
+            <span class="text-terminal-green">[Ongoing]</span>{' '}
+            <a
+              href="https://contributors.rubyonrails.org/contributors/akhil-g-krishnan/commits"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="terminal-link font-semibold"
+            >Ruby on Rails Core &amp; Issues Triage</a> — Framework contributions and issue triage as a member of the official Rails Issues Triage Team.
+          </li>
+        </ul>
       </div>
     </div>
 
@@ -255,20 +297,25 @@ const breadcrumbs = [
           <div class="font-mono text-terminal-emerald mb-2">skills/</div>
           <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">
             <SkillItem title="Ruby on Rails" icon="rails-plain" />
+            <SkillItem title="Ruby" icon="ruby-plain" />
             <SkillItem title="ReactJS" icon="react-original" />
+            <SkillItem title="TypeScript" icon="typescript-plain" />
+            <SkillItem title="Rust" icon="rust-plain" />
+            <SkillItem title="NextJS" icon="nextjs-plain" />
+            <SkillItem title="AstroJS" icon="astro-plain" />
             <SkillItem title="NodeJS" icon="nodejs-plain" />
             <SkillItem title="ExpressJS" icon="express-original" />
             <SkillItem title="PostgreSQL" icon="postgresql-plain" />
+            <SkillItem title="Redis" icon="redis-plain" />
+            <SkillItem title="SQLite" icon="sqlite-plain" />
             <SkillItem title="MongoDB" icon="mongodb-plain" />
-            <SkillItem title="Ruby" icon="ruby-plain" />
-            <SkillItem title="TypeScript" icon="typescript-plain" />
-            <SkillItem title="NextJS" icon="nextjs-plain" />
-            <SkillItem title="AstroJS" icon="astro-plain" />
             <SkillItem title="Tailwind" icon="tailwindcss-plain" />
             <SkillItem title="Bootstrap" icon="bootstrap-plain" />
-            <SkillItem title="Kubernetes" icon="kubernetes-plain" />
             <SkillItem title="Docker" icon="docker-plain" />
+            <SkillItem title="Kubernetes" icon="kubernetes-plain" />
             <SkillItem title="AWS" icon="amazonwebservices-original" />
+            <SkillItem title="Git" icon="git-plain" />
+            <SkillItem title="Linux" icon="linux-plain" />
           </ul>
         </div>
       </div>
