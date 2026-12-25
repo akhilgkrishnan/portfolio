@@ -189,3 +189,190 @@ code {
 [data-theme="terminal-light"] ::selection {
   @apply bg-terminal-green-dark text-white;
 }
+
+/* 3D Avatar Animations */
+@keyframes avatar-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes zero-g-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2.5deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2.5deg);
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes radar-pulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes glitch-404 {
+  0%, 92%, 100% {
+    transform: translate(0);
+    text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00;
+  }
+  94% {
+    transform: translate(-2px, 1px);
+    text-shadow: 2px 0 #ef4444, -2px 0 #10b981;
+  }
+  96% {
+    transform: translate(2px, -1px);
+    text-shadow: -2px 0 #ef4444, 2px 0 #00ff00;
+  }
+  98% {
+    transform: translate(-1px, 0);
+    text-shadow: 1px 0 #10b981, -1px 0 #ef4444;
+  }
+}
+
+.avatar-3d-frame {
+  animation: avatar-float 6s ease-in-out infinite;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.avatar-3d-frame:hover {
+  border-color: rgba(16, 185, 129, 0.7);
+  box-shadow: 0 12px 30px -8px rgba(16, 185, 129, 0.35);
+}
+
+.avatar-3d-badge {
+  animation: avatar-float 5.5s ease-in-out infinite;
+  filter: drop-shadow(0 12px 24px rgba(16, 185, 129, 0.2));
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.avatar-3d-badge:hover {
+  filter: drop-shadow(0 16px 32px rgba(16, 185, 129, 0.38));
+}
+
+.not-found-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 240px;
+  height: 240px;
+  margin: 0 auto 1.25rem;
+}
+
+.not-found-orbit-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px dashed rgba(16, 185, 129, 0.35);
+  animation: orbit-spin 18s linear infinite;
+  pointer-events: none;
+}
+
+.not-found-orbit-outer::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 9999px;
+  background: #00ff00;
+  box-shadow: 0 0 10px #00ff00;
+}
+
+.not-found-orbit-inner {
+  position: absolute;
+  inset: 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-top-color: rgba(16, 185, 129, 0.7);
+  animation: orbit-spin-reverse 11s linear infinite;
+  pointer-events: none;
+}
+
+.not-found-orbit-inner::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 9999px;
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+}
+
+.not-found-glow {
+  position: absolute;
+  inset: 26px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, transparent 70%);
+  animation: radar-pulse 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.not-found-avatar {
+  position: relative;
+  z-index: 1;
+  width: 196px;
+  height: 196px;
+  border-radius: 9999px;
+  animation: zero-g-float 5.2s ease-in-out infinite;
+  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.55));
+  transition: filter 0.3s ease;
+}
+
+.not-found-stage:hover .not-found-avatar {
+  filter: drop-shadow(0 18px 34px rgba(16, 185, 129, 0.35));
+}
+
+.glitch-404 {
+  display: inline-block;
+  animation: glitch-404 4.5s infinite;
+}
+
+[data-theme="terminal-light"] .glitch-404 {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-3d-frame,
+  .avatar-3d-badge,
+  .not-found-orbit-outer,
+  .not-found-orbit-inner,
+  .not-found-glow,
+  .not-found-avatar,
+  .glitch-404 {
+    animation: none;
+  }
+}

@@ -7,9 +7,9 @@ const Hero = () => (
     <div className="flex flex-col items-center gap-8 md:flex-row md:items-start">
       {/* Avatar */}
       <div className="shrink-0">
-        <div className="terminal-window p-2">
+        <div className="terminal-window avatar-3d-frame p-2">
           <img
-            className="size-64 md:size-80"
+            className="size-64 rounded-md object-cover transition-transform duration-300 hover:scale-[1.03] md:size-80"
             src="/assets/images/avatar.webp"
             alt="Akhil G Krishnan - Ruby on Rails Developer from India"
             width={320}
