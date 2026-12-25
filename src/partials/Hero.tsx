@@ -4,7 +4,7 @@ import { Section } from 'astro-boilerplate-components';
 
 const Hero = () => (
   <Section>
-    <div className="flex flex-col items-center gap-8 md:flex-row md:items-start">
+    <div className="flex flex-col items-center gap-8 md:flex-row md:items-center">
       {/* Avatar */}
       <div className="shrink-0">
         <div className="hero-3d-scene" data-hero-3d>

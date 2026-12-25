@@ -193,25 +193,25 @@ code {
 /* 3D Avatar Animations */
 @keyframes avatar-float {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translateY(3px);
   }
   50% {
-    transform: translateY(-7px);
+    transform: translateY(-4px);
   }
 }
 
 @keyframes hero-3d-idle {
   0%, 100% {
-    transform: translateY(0px) rotateX(2deg) rotateY(-3.5deg);
+    transform: translateY(3px) rotateX(1.5deg) rotateY(-3deg);
   }
   25% {
-    transform: translateY(-6px) rotateX(-1.5deg) rotateY(2deg);
+    transform: translateY(-2px) rotateX(-1deg) rotateY(1.5deg);
   }
   50% {
-    transform: translateY(-9px) rotateX(-2.5deg) rotateY(3.5deg);
+    transform: translateY(-4px) rotateX(-2deg) rotateY(3deg);
   }
   75% {
-    transform: translateY(-4px) rotateX(1.5deg) rotateY(-1.5deg);
+    transform: translateY(0px) rotateX(1deg) rotateY(-1.5deg);
   }
 }
 
@@ -242,10 +242,10 @@ code {
 
 @keyframes zero-g-float {
   0%, 100% {
-    transform: translateY(0px) rotate(-2.5deg);
+    transform: translateY(5px) rotate(-2.5deg);
   }
   50% {
-    transform: translateY(-12px) rotate(2.5deg);
+    transform: translateY(-5px) rotate(2.5deg);
   }
 }
 
