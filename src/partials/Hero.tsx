@@ -13,7 +13,7 @@ const Hero = () => (
             <div className="relative overflow-hidden rounded-md">
               <img
                 className="hero-3d-img size-64 rounded-md object-cover md:size-80"
-                src="/assets/images/avatar.webp"
+                src="/assets/images/avatar.webp?v=2"
                 alt="Akhil G Krishnan - Ruby on Rails Developer from India"
                 width={320}
                 height={320}
