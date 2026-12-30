@@ -7,7 +7,7 @@ const Hero = () => (
     <div className="flex flex-col items-center gap-8 md:flex-row md:items-center">
       {/* Avatar */}
       <div className="shrink-0">
-        <div className="hero-3d-scene" data-hero-3d>
+        <div className="hero-3d-scene" data-portrait>
           <div className="hero-3d-aura" aria-hidden="true" />
           <div className="terminal-window hero-3d-card p-2">
             <div className="relative overflow-hidden rounded-md">

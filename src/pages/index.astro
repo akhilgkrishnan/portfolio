@@ -37,39 +37,4 @@ const { title, description, ogImage } = AppConfig;
   <RailsExpertise />
   <CTA />
   <BackToTop />
-
-  <script>
-    const scene = document.querySelector<HTMLElement>('[data-hero-3d]');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    if (scene && !reducedMotion.matches) {
-      const card = scene.querySelector<HTMLElement>('.hero-3d-card');
-      const maxTilt = 12;
-
-      const handleMove = (event: PointerEvent) => {
-        if (!card) return;
-        const rect = scene.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width;
-        const y = (event.clientY - rect.top) / rect.height;
-        const tiltY = (x - 0.5) * maxTilt * 2;
-        const tiltX = (0.5 - y) * maxTilt * 2;
-
-        card.dataset.tilting = 'true';
-        card.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
-        card.style.setProperty('--tilt-y', `${tiltY.toFixed(2)}deg`);
-        card.style.setProperty('--glare-x', `${(x * 100).toFixed(1)}%`);
-        card.style.setProperty('--glare-y', `${(y * 100).toFixed(1)}%`);
-      };
-
-      const handleLeave = () => {
-        if (!card) return;
-        delete card.dataset.tilting;
-        card.style.removeProperty('--tilt-x');
-        card.style.removeProperty('--tilt-y');
-      };
-
-      scene.addEventListener('pointermove', handleMove);
-      scene.addEventListener('pointerleave', handleLeave);
-    }
-  </script>
 </Base>

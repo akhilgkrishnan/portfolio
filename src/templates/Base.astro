@@ -244,5 +244,38 @@ const jsonLd = generatePageJsonLd({
         });
       });
     </script>
+    <script>
+      const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+
+      document.querySelectorAll<HTMLElement>('[data-portrait]').forEach((scene) => {
+        const portrait = scene.querySelector<HTMLElement>(
+          '.hero-3d-card, .avatar-3d-badge, .not-found-avatar'
+        );
+        if (!portrait) return;
+
+        const reset = () => {
+          delete portrait.dataset.tilting;
+          portrait.style.removeProperty('--tilt');
+        };
+
+        scene.addEventListener('pointermove', (event) => {
+          if (!motion.matches || event.pointerType === 'touch') return;
+          const rect = scene.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width;
+          const y = (event.clientY - rect.top) / rect.height;
+          // Rotate around the axis perpendicular to the pointer offset.
+          const dx = x - 0.5;
+          const dy = y - 0.5;
+          const angle = Math.min(12, Math.hypot(dx, dy) * 24);
+          portrait.dataset.tilting = 'true';
+          portrait.style.setProperty('--tilt', `${-dy} ${dx} 0 ${angle}deg`);
+          portrait.style.setProperty('--glare-x', `${x * 100}%`);
+          portrait.style.setProperty('--glare-y', `${y * 100}%`);
+        });
+        scene.addEventListener('pointerleave', reset);
+        scene.addEventListener('pointercancel', reset);
+        motion.addEventListener('change', reset);
+      });
+    </script>
   </body>
 </html>

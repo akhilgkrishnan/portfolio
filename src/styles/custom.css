@@ -193,10 +193,10 @@ code {
 /* 3D Avatar Animations */
 @keyframes avatar-float {
   0%, 100% {
-    transform: translateY(3px);
+    transform: translateY(3px) rotateY(-6deg) rotateX(2deg);
   }
   50% {
-    transform: translateY(-4px);
+    transform: translateY(-4px) rotateY(6deg) rotateX(-3deg);
   }
 }
 
@@ -242,10 +242,10 @@ code {
 
 @keyframes zero-g-float {
   0%, 100% {
-    transform: translateY(5px) rotate(-2.5deg);
+    transform: translateY(5px) rotateY(-7deg) rotate(-2.5deg);
   }
   50% {
-    transform: translateY(-5px) rotate(2.5deg);
+    transform: translateY(-5px) rotateY(7deg) rotate(2.5deg);
   }
 }
 
@@ -297,9 +297,26 @@ code {
   }
 }
 
+[data-portrait] {
+  perspective: 900px;
+}
+
 .hero-3d-scene {
   position: relative;
-  perspective: 900px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-portrait] :is(.hero-3d-card, .avatar-3d-badge, .not-found-avatar) {
+    rotate: var(--tilt, none);
+    transition: rotate 250ms cubic-bezier(0.22, 1, 0.36, 1),
+      translate 350ms ease-out, filter 350ms ease, box-shadow 350ms ease,
+      border-color 350ms ease;
+  }
+
+  [data-portrait] [data-tilting] {
+    animation-play-state: paused;
+    translate: 0 -6px;
+  }
 }
 
 .hero-3d-aura {
@@ -322,16 +339,10 @@ code {
   position: relative;
   z-index: 1;
   transform-style: preserve-3d;
-  will-change: transform;
   animation: hero-3d-idle 7s ease-in-out infinite;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
 .hero-3d-card[data-tilting="true"] {
-  animation: none;
-  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))
-    translateY(-6px) scale(1.02);
   border-color: rgba(16, 185, 129, 0.75);
   box-shadow: 0 22px 45px -12px rgba(16, 185, 129, 0.42);
 }
@@ -386,10 +397,9 @@ code {
 .avatar-3d-badge {
   animation: avatar-float 5.5s ease-in-out infinite;
   filter: drop-shadow(0 12px 24px rgba(16, 185, 129, 0.2));
-  transition: transform 0.35s ease, filter 0.35s ease;
 }
 
-.avatar-3d-badge:hover {
+.avatar-3d-badge[data-tilting] {
   filter: drop-shadow(0 16px 32px rgba(16, 185, 129, 0.38));
 }
 
@@ -468,7 +478,7 @@ code {
   transition: filter 0.3s ease;
 }
 
-.not-found-stage:hover .not-found-avatar {
+.not-found-avatar[data-tilting] {
   filter: drop-shadow(0 18px 34px rgba(16, 185, 129, 0.35));
 }
 
