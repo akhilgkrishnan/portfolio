@@ -8,7 +8,7 @@ section: 'Web Development'
 pubDate: 2027-01-01T00:00:00Z
 imgSrc: '/assets/images/blogs/cloudflare-vs-amplify.png'
 imgAlt: 'Cloudflare Workers and AWS Amplify Basic compared for a zero-cost deployment'
-ogImage: '/assets/images/blogs/cloudflare-vs-amplify.png'
+ogImage: '/assets/images/blogs/cloudflare-vs-amplify-social.png'
 ---
 
 I pushed an update to a community portal and waited for the review site to change. Fourteen minutes later, both review and production were still serving the previous build. When I opened the Cloudflare dashboard, both Workers showed a prompt to connect a Git repository. **Neither build had started.**
