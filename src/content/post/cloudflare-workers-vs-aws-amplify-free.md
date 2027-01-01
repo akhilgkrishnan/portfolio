@@ -6,7 +6,7 @@ description: 'Compare free hosting, builds, databases and file storage on Cloudf
 keywords: 'Cloudflare Workers vs AWS Amplify, Amplify Basic, free full-stack hosting, Cloudflare D1, free PostgreSQL, Cloudflare R2, GitHub deployments'
 section: 'Web Development'
 pubDate: 2027-01-01T00:00:00Z
-imgSrc: '/assets/images/blogs/cloudflare-vs-amplify.png'
+imgSrc: '/assets/images/blogs/cloudflare-vs-amplify-a5c30508.png'
 imgAlt: 'Cloudflare Workers and AWS Amplify Basic compared for a zero-cost deployment'
 ogImage: '/assets/images/blogs/cloudflare-vs-amplify-social.png'
 ---
